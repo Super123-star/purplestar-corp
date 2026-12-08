@@ -1,0 +1,2597 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple star</title>
+<meta name="description" content="Purple star: независимая корпорация игр и программ. Релизы директора для скачивания.">
+<meta property="og:title" content="Purple star">
+<meta property="og:description" content="Независимая корпорация игр и программ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23421d9c'/%3E%3Cpath d='M32 6Q36 28 58 32Q36 36 32 58Q28 36 6 32Q28 28 32 6Z' fill='%23ffd25a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Onest:wght@400;600&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+:root{
+  --bg:#170b36; --bg2:#22104f; --panel:#231254; --panel2:#2d1969; --line:#4b2f94;
+  --text:#f5f0ff; --muted:#c0a9f5; --violet:#8b55ff; --gold:#ffd25a; --gold-ink:#ffd25a;
+  --pink:#ff72b6; --cyan:#8cf2ff; --on-gold:#2a1100;
+  --display:'Unbounded','Trebuchet MS',system-ui,sans-serif;
+  --body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  --cut-s:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+:root[data-theme="day"]{
+  --bg:#eee8ff; --bg2:#e1d6ff; --panel:#fbf9ff; --panel2:#dacdff; --line:#bfa9f2;
+  --text:#24104f; --muted:#5a419b; --violet:#6a35e0; --gold-ink:#8a5600; --pink:#c4307c; --cyan:#0b7f93;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body);overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h2{font-size:clamp(1.45rem,3vw,2.1rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;padding:10px 18px;min-height:42px;
+  background:var(--panel2);clip-path:var(--cut-s);font-weight:600;text-decoration:none;line-height:1.2}
+.btn:hover{background:var(--line)}
+.btn.gold{background:var(--gold);color:var(--on-gold)}
+.btn.gold:hover{background:#ffe08a}
+.btn.violet{background:var(--violet);color:#fff}
+.btn.violet:hover{filter:brightness(1.15)}
+.btn.small{min-height:34px;padding:6px 12px;font-size:.875rem}
+.btn.danger{background:#7a1d4b;color:#fff}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* панели со срезанными углами */
+.panel{position:relative;isolation:isolate;background:var(--line);clip-path:var(--cut);padding:22px}
+.panel::before{content:"";position:absolute;inset:1.5px;background:var(--panel);clip-path:var(--cut);z-index:-1}
+
+/* поля */
+.field{display:grid;gap:6px;font-size:.875rem;color:var(--muted)}
+input[type=text],input[type=password],input[type=search],input[type=url],select,textarea{
+  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;color:var(--text);font-size:1rem}
+textarea{resize:vertical;min-height:84px}
+input:focus,select:focus,textarea:focus{border-color:var(--violet);outline:2px solid var(--violet);outline-offset:0}
+
+/* шапка */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:22px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--display);text-decoration:none;white-space:nowrap}
+.logo svg{width:32px;height:32px}
+nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav a{text-decoration:none;color:var(--muted);white-space:nowrap;padding:6px 0}
+nav a:hover{color:var(--text);box-shadow:0 2px 0 var(--gold)}
+.search{margin-left:auto;position:relative;width:min(270px,30vw)}
+.search input{padding:7px 34px 7px 12px;font-size:.925rem}
+.search kbd{position:absolute;right:8px;top:50%;translate:0 -50%;border:1px solid var(--line);border-radius:4px;padding:0 7px;font:600 .75rem var(--mono);color:var(--muted);pointer-events:none}
+.iconbtn{border:1px solid var(--line);background:none;border-radius:50%;width:38px;height:38px;flex:none;display:grid;place-items:center}
+.iconbtn:hover{background:var(--panel2)}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:calc(100vh - 66px);padding:24px 0}
+.hero h1{font-size:clamp(2.7rem,7.2vw,5.6rem);font-weight:800;letter-spacing:-.025em;line-height:.98}
+.hero h1 span{display:block}
+.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:30em;margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.latest{margin-top:36px;max-width:460px;display:flex;align-items:center;gap:14px}
+.latest svg{width:46px;height:46px;flex:none}
+.latest div{min-width:0;flex:1}
+.latest b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.latest small{color:var(--muted)}
+
+.stage{position:relative;height:min(760px,calc(100vh - 100px));min-height:540px}
+.stage .halo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.slot{position:absolute;inset:0}
+.stage>.slot{bottom:44px}
+.slot canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.slot canvas:active{cursor:grabbing}
+.bubble{position:absolute;z-index:2;left:0;top:7%;max-width:min(240px,46%);background:var(--text);color:var(--bg);padding:12px 16px;border-radius:18px 18px 4px 18px;font-size:.925rem;line-height:1.45;pointer-events:none;transition:opacity .25s,transform .25s}
+.bubble.off{opacity:0;transform:translateY(6px)}
+.stagebar{position:absolute;z-index:2;bottom:4px;left:50%;translate:-50% 0;display:flex;gap:8px;white-space:nowrap}
+.nameplate{position:absolute;z-index:2;right:0;top:46%;text-align:right;pointer-events:none}
+.nameplate b{display:block;font:700 1.35rem var(--display)}
+.nameplate small{color:var(--muted);display:block;max-width:11em;line-height:1.35;margin-left:auto}
+
+/* разделы */
+section.block{padding:72px 0 8px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:22px}
+.head p{color:var(--muted);max-width:36em;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 15px;font-size:.9rem}
+.tabs button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* список релизов */
+.releases{border-top:1px solid var(--line)}
+.rel{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 10px;border-bottom:1px solid var(--line)}
+.rel:hover{background:color-mix(in srgb,var(--panel2) 55%,transparent)}
+.sig{width:72px;height:72px;display:block;object-fit:cover;border-radius:6px}
+.rel .path{color:var(--muted);font-size:.85rem}
+.rel h3{margin:2px 0 4px;overflow-wrap:anywhere}
+.rel h3 button{background:none;border:0;padding:0;font:inherit;text-align:left}
+.rel h3 button:hover{color:var(--gold-ink);text-decoration:underline;text-underline-offset:4px}
+.rel p{color:var(--muted);font-size:.94rem;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.83rem;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;color:var(--text)}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--violet)}
+.tag.game::before{background:var(--pink)} .tag.app::before{background:var(--cyan)} .tag.other::before{background:var(--gold)}
+.draft{color:var(--gold-ink);font-weight:600}
+.acts{display:flex;gap:8px;align-items:center}
+.fav[aria-pressed="true"]{color:var(--gold-ink)}
+.empty{padding:48px 10px;text-align:center;color:var(--muted);border-bottom:1px solid var(--line)}
+.empty b{display:block;color:var(--text);font:600 1.1rem var(--display);margin-bottom:8px}
+
+/* созвездие */
+.sky-box{position:relative;height:420px}
+.sky-box canvas{position:absolute;inset:1.5px;width:calc(100% - 3px);height:calc(100% - 3px)}
+.tip{position:absolute;pointer-events:none;background:var(--text);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:.85rem;translate:-50% -140%;white-space:nowrap}
+
+/* корпорация */
+.org{display:grid;justify-items:center;gap:0}
+.node{min-width:230px;text-align:center}
+.node small{display:block;color:var(--muted)}
+.node b{font:600 1rem var(--display)}
+.node.ceo{background:var(--gold)}
+.node img{width:92px;height:92px;border-radius:50%;background:var(--panel2);display:block;margin:0 auto 8px}
+.wire{width:2px;height:30px;background:var(--line)}
+.depts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;border-top:2px solid var(--line);padding-top:22px}
+.depts ul{list-style:none;padding:0;margin:10px 0 0;font-size:.9rem}
+.depts li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.depts li button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* приказы */
+.orders{list-style:none;margin:0;padding:0;max-width:760px}
+.orders li{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.orders li.none{display:block;color:var(--muted)}
+.orders time{color:var(--muted);font-size:.9rem}
+.orders span{white-space:pre-wrap;overflow-wrap:anywhere}
+
+
+/* обновление 2.0 */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--violet),var(--pink),var(--gold));z-index:60;pointer-events:none;box-shadow:0 0 12px var(--gold)}
+.stagebar{flex-wrap:wrap;justify-content:center}
+.upd ol{list-style:none;margin:0;padding:0 0 0 44px;position:relative;max-width:820px}
+.upd ol::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--gold),var(--violet) 70%,transparent)}
+.upd li{position:relative;padding:0 0 26px}
+.upd li::before{content:"✦";position:absolute;left:-44px;top:-3px;width:28px;text-align:center;font-size:1.25rem;color:var(--gold-ink);background:var(--bg)}
+.upd li>p{color:var(--muted);margin-top:6px;max-width:62ch}
+.upd li.hot{padding-bottom:30px}
+.upd li.hot::before{font-size:1.7rem;top:6px;left:-47px;width:34px}
+.upd li.hot .panel{margin-left:-2px}
+.upd li.hot h3{font-size:1.25rem}
+.upd li.hot ul{margin:12px 0 16px;padding-left:18px;display:grid;gap:5px}
+.upd li.hot ul li{padding:0}
+.upd li.hot ul li::before{content:none}
+.upd time{display:block;color:var(--muted);font-size:.9rem;margin-top:6px}
+
+/* вход и мастерская */
+#authModal{width:min(440px,100vw - 24px)}
+.aform{display:grid;gap:12px;margin:16px 0 4px;justify-items:start}
+.aform .field{width:100%}
+.aalt{display:grid;gap:10px;margin-top:14px;justify-items:start}
+#authMsg{min-height:1.4em;color:var(--muted);font-size:.9rem;margin-top:8px}
+.msg.card{display:grid;gap:8px;justify-items:start}
+.msg.card div{font-family:var(--mono);overflow-wrap:anywhere}
+.msg.card img{width:120px;height:120px;border-radius:12px}
+@media (max-width:620px){#authBtn{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* пропуск */
+.pass{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.pass form{display:grid;gap:14px}
+.pass canvas{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+
+footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 170px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;align-items:center}
+.secret{background:none;border:0;opacity:.35;padding:8px;font-size:1.1rem}
+.secret:hover{opacity:1;color:var(--gold-ink)}
+
+/* ассистент в углу и чат */
+.dock{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.dockface{position:relative;width:120px;height:136px;background:var(--panel2);border:2px solid var(--violet);border-radius:60px 60px 18px 18px;overflow:hidden}
+.dockface .slot canvas{cursor:pointer}
+.dock .say{max-width:230px;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:.875rem}
+.chat{position:fixed;z-index:45;right:16px;bottom:16px;width:min(380px,100vw - 32px);height:min(520px,100vh - 100px);display:flex;flex-direction:column;background:var(--panel);border:1.5px solid var(--violet);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px #0008}
+.chat header{position:static;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel2);backdrop-filter:none}
+.chat header img{width:44px;height:44px;border-radius:50%;background:var(--line)}
+.chat header div{flex:1;line-height:1.25}
+.chat header small{display:block;color:var(--muted);font-size:.78rem}
+.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:9px 13px;border-radius:14px;background:var(--panel2);font-size:.93rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--violet);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;flex:none}
+.chips button{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.83rem}
+.chat form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+
+/* окна */
+dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(10,3,30,.78);backdrop-filter:blur(4px)}
+.modal{width:min(760px,100vw - 24px)}
+.modal .panel{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:26px}
+.mhead{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.mhead>div{flex:1;min-width:0}
+.mhead h2{font-size:1.4rem;overflow-wrap:anywhere}
+.about{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+.cover{width:100%;max-height:320px;object-fit:contain;background:var(--bg);border-radius:8px}
+.ver{border-top:1px solid var(--line);padding:14px 0}
+.file{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:8px 0}
+.file div{min-width:0;flex:1 1 220px;overflow-wrap:anywhere}
+.file code{display:block;font:400 .72rem var(--mono);color:var(--muted);word-break:break-all}
+.player{width:min(1200px,100vw - 20px);height:calc(100vh - 20px);height:calc(100dvh - 20px)}
+.player[open]{display:flex;flex-direction:column;background:var(--panel);border:1.5px solid var(--violet);border-radius:12px;overflow:hidden}
+.player .pbar{display:flex;gap:10px;align-items:center;padding:8px 12px}
+.player .pbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player iframe{flex:1;border:0;background:#000;width:100%}
+.player small{padding:4px 12px;color:var(--muted)}
+
+/* секретная консоль */
+.hq{width:100vw;height:100vh;height:100dvh;margin:0;background:#0d0524;color:#f1eaff;
+  --bg:#12082e; --panel:#1b0e42; --panel2:#2a1866; --line:#46298c; --text:#f1eaff; --muted:#b9a2ee; --gold-ink:#ffd25a;}
+.hq[open]{display:flex;flex-direction:column}
+.hq-top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.hq-top b{font:700 .95rem var(--display);flex:1}
+.gate{margin:auto;width:min(400px,100% - 32px);display:grid;gap:14px;text-align:center}
+.gate .err{color:var(--pink);min-height:1.5em}
+.hq-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.term{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);font:400 .85rem/1.65 var(--mono);background:#080218}
+.term output{flex:1;overflow-y:auto;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+.term output .cmd{color:var(--gold)} .term output .bad{color:var(--pink)} .term output .ok{color:var(--cyan)}
+.term form span{white-space:nowrap;flex:none}
+.term form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);align-items:center;color:var(--gold)}
+.term input[type=text]{border:0;background:none;padding:4px;font:inherit;color:#fff}
+.work{overflow-y:auto;padding:18px;min-height:0}
+.work .tabs{margin-bottom:18px}
+.form{display:grid;gap:14px;max-width:640px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:2px dashed var(--violet);border-radius:10px;padding:26px 14px;text-align:center;cursor:pointer;display:block}
+.drop.over{background:var(--panel2);border-style:solid}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:2px solid var(--cyan)}
+.picked{list-style:none;padding:0;margin:0;font-size:.9rem}
+.picked li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;overflow-wrap:anywhere}
+.note{font-size:.875rem;color:var(--muted);border-left:3px solid var(--gold);padding-left:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.item{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.9rem}
+.check input{margin-top:5px}
+.guide{max-width:640px}
+.guide li{margin-bottom:10px}
+.guide code{font-family:var(--mono);background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.85em}
+
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:100;background:var(--gold);color:var(--on-gold);font-weight:600;padding:10px 18px;border-radius:99px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px #0007}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:34px}
+  .stage{height:580px;min-height:0}
+  .pass{grid-template-columns:minmax(0,1fr)}
+  .depts{grid-template-columns:minmax(0,1fr)}
+  .hq-body{grid-template-columns:minmax(0,1fr);grid-template-rows:230px minmax(0,1fr)}
+  .term{border-right:0;border-bottom:1px solid var(--line)}
+  .bar{flex-wrap:wrap;height:auto;padding:10px 0 4px;gap:6px 12px}
+  nav{order:3;width:100%;gap:16px;font-size:.92rem}
+  .search{width:auto;flex:1;min-width:0}
+  .search kbd{display:none}
+  .logo span{display:none}
+  html{scroll-padding-top:110px}
+}
+@media (max-width:620px){
+  .rel{grid-template-columns:52px minmax(0,1fr);gap:12px}
+  .sig{width:52px;height:52px}
+  .acts{grid-column:1/-1;justify-content:flex-end}
+  .stage{height:520px}
+  .bubble{max-width:44%;font-size:.82rem;padding:9px 12px;top:2%}
+  .nameplate{top:auto;bottom:70px}
+  .nameplate small{display:none}
+  .orders li{grid-template-columns:1fr;gap:4px}
+  .two{grid-template-columns:1fr}
+  .dockface{width:78px;height:90px}
+  .dock .say{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ── обновление 2.2 ── */
+#nebula{position:fixed;inset:-12%;z-index:-1;pointer-events:none;opacity:.6;filter:blur(36px);
+  translate:calc(var(--px,0)*-26px) calc(var(--py,0)*-26px);animation:drift 40s ease-in-out infinite alternate;
+  background:radial-gradient(38% 34% at 18% 24%,color-mix(in srgb,var(--violet) 60%,transparent),transparent 70%),
+  radial-gradient(34% 30% at 82% 14%,color-mix(in srgb,var(--pink) 38%,transparent),transparent 70%),
+  radial-gradient(44% 40% at 66% 86%,color-mix(in srgb,var(--cyan) 24%,transparent),transparent 70%)}
+:root[data-theme="day"] #nebula{opacity:.3}
+@keyframes drift{to{transform:rotate(7deg) scale(1.14)}}
+.hero h1{background:linear-gradient(100deg,var(--text) 34%,var(--gold-ink) 47%,var(--pink) 55%,var(--text) 68%) 100% 0/260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s ease-in-out 1.2s infinite}
+@keyframes shine{0%,50%{background-position:100% 0}100%{background-position:-60% 0}}
+.ribbon{overflow:hidden;cursor:pointer;margin-top:4px;border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 62%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rtrack{display:flex;width:max-content;animation:run 70s linear infinite}
+.ribbon:hover .rtrack,.ribbon:focus-visible .rtrack{animation-play-state:paused}
+.rtrack span{padding:13px 30px;white-space:nowrap;color:var(--muted)}
+.rtrack span::before{content:"✦";color:var(--gold-ink);margin-right:14px}
+@keyframes run{to{transform:translateX(-50%)}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0 0 34px}
+.bento .panel{display:grid;gap:8px;align-content:start;grid-column:span 3}
+.bento .panel:nth-child(1){grid-column:span 4}
+.bento .panel:nth-child(2){grid-column:span 2}
+.bento .panel:nth-child(3){grid-column:span 6}
+.bento p{color:var(--muted);max-width:62ch}
+.older summary{cursor:pointer;font:600 1.05rem var(--display);color:var(--gold-ink);padding:10px 0}
+.older[open] summary{margin-bottom:18px}
+#comet{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}
+@media (max-width:720px){.bento .panel{grid-column:1/-1!important}}
+</style>
+
+
+<script>
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  НАСТРОЙКИ ДИРЕКТОРА — меняйте здесь                         ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+window.CONFIG = {
+  ceoName: 'Генеральный директор',   // ваше имя или ник
+  assistantName: 'Астра',            // имя ассистентки
+
+  // Пароль секретной консоли (по умолчанию: purple-ceo).
+  // Чтобы сменить: в консоли наберите  hash новый-пароль  и вставьте результат сюда.
+  passwordHash: 'e0c36e15fffebef7dcab57583d629f59d610f009e1c6d1d0990e5e59ea49c268',
+
+  // Репозиторий сайта на GitHub (можно оставить пустым и заполнить в консоли).
+  // Токен сюда НИКОГДА не вписывайте: этот файл видят все.
+  github: { owner: '', repo: '', branch: 'main', folder: '' },
+
+  // Вход на сайт (Firebase Authentication). Ключи не секретные, их можно хранить здесь.
+  // apiKey: Firebase → Project settings → Web API Key. googleClientId: Google Cloud → OAuth Web client ID.
+  auth: { apiKey: '', googleClientId: '' },
+
+  // «Скоро»: будущие проекты, их видят все. Лишнее просто удалите.
+  lab: [
+    { name: 'The code of the Stars', about: 'редактор кода' },
+    { name: 'Хоррор о тематическом парке', about: 'браузерная игра' }
+  ]
+};
+</script>
+</head>
+<body>
+<div id="nebula" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="prog" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <path d="M32 2Q36.500 27.500 62 32Q36.500 36.500 32 62Q27.500 36.500 2 32Q27.500 27.500 32 2Z" fill="#ffd25a"/>
+    <ellipse cx="32" cy="32" rx="29" ry="10" fill="none" stroke="#8b55ff" stroke-width="3.5" transform="rotate(-24 32 32)"/>
+    <circle cx="32" cy="32" r="5.500" fill="#8b55ff"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Purple star, наверх"><svg><use href="#mark"/></svg><span>Purple star</span></a>
+    <nav aria-label="Разделы">
+      <a href="#updates">Обновление</a>
+      <a href="#releases">Релизы</a>
+      <a href="#constellation">Созвездие</a>
+      <a href="#corp">Корпорация</a>
+      <a href="#orders">Приказы</a>
+      <a href="#pass">Пропуск</a>
+    </nav>
+    <label class="search"><span class="sr">Поиск по релизам</span><input type="search" id="q" placeholder="Найти релиз"><kbd>/</kbd></label>
+    <button class="btn small" id="authBtn">Войти</button>
+    <button class="iconbtn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему">◐</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1><span>Purple</span><span>star</span></h1>
+      <p class="lead">Независимая корпорация игр и программ. Всё, что выпускает директор, лежит здесь: скачивайте и запускайте.</p>
+      <div class="cta">
+        <a class="btn gold" href="#releases">Смотреть релизы</a>
+        <button class="btn" data-act="chat">Поговорить с ассистенткой</button>
+      </div>
+      <div class="latest panel" id="latest" hidden></div>
+    </div>
+    <div class="stage" id="stage">
+      <svg class="halo" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path d="M300 20Q330 350 590 380Q330 410 300 740Q270 410 10 380Q270 350 300 20Z" fill="var(--violet)" opacity=".16"/>
+        <circle cx="300" cy="330" r="230" fill="none" stroke="var(--line)" stroke-width="1.500"/>
+        <circle cx="300" cy="330" r="262" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 12"/>
+      </svg>
+      <div class="slot" id="stageSlot"><canvas id="mascot" role="img" aria-label="3D-ассистентка Purple star. Потяните, чтобы повернуть, нажмите, чтобы поздороваться."></canvas></div>
+      <div class="bubble off" id="bubble" aria-live="polite"></div>
+      <div class="nameplate"><b data-assistant></b><small>ассистентка и правая рука директора</small></div>
+      <div class="stagebar">
+        <button class="btn small" data-act="wave">Помахать</button>
+        <button class="btn small" data-act="dance">Танец</button>
+        <button class="btn small" data-act="outfit">Наряд</button>
+        <button class="btn small" data-act="zoom">Крупный план</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ribbon" id="ribbon" role="button" tabindex="0" aria-label="Последние приказы директора. Нажмите, и Астра зачитает свежий" hidden><div class="rtrack" id="rtrack"></div></div>
+
+  <section class="block wrap upd" id="updates">
+    <div class="head"><div><h2>Обновление 2.2</h2><time datetime="2026-12-08">8 декабря 2026</time></div></div>
+    <div class="bento">
+      <div class="panel"><h3>Живое небо</h3><p>За страницей дрейфует туманность и чуть смещается вслед за курсором. Название корпорации переливается золотом.</p></div>
+      <div class="panel"><h3>Комета-курсор</h3><p>За курсором тянется золотой хвост. На телефонах и при «уменьшить анимацию» он выключен.</p></div>
+      <div class="panel"><h3>Лента приказов</h3><p>Приказы директора бегут строкой под первым экраном. Нажмите на ленту, и Астра зачитает свежий приказ вслух.</p></div>
+    </div>
+    <details class="older"><summary>Обновление 2.1: вход, мастерская и щит Астры</summary>
+    <ol>
+      <li><h3>Вход и регистрация</h3><p>Почта и пароль, вход через Gmail, ссылка на почту, гостевой режим и сброс пароля письмом.</p></li>
+      <li><h3>Мастерская Астры</h3><p>Астра делает по просьбе пароль, заметку, список дел, таймер, эмблему и простую страницу. Спросите её: «что ты умеешь?»</p></li>
+      <li><h3>Щит Астры</h3><p>Астра следит за полями ввода, чужим кодом на странице и подбором паролей, и открыто говорит, что видит. Спросите её про щит.</p></li>
+      <li class="hot"><div class="panel">
+        <h3>Астра стала ярче</h3>
+        <ul>
+          <li>Над головой плывёт золотой нимб из пяти звёзд.</li>
+          <li>Волосы переливаются и ловят блики при вращении.</li>
+          <li>Вокруг неё кружится звёздная пыль, а гарнитура и кристаллы мягко пульсируют.</li>
+          <li>Новый наряд «Галактика» с мерцающими звёздами на одежде.</li>
+          <li>Новая анимация: Астра умеет танцевать.</li>
+        </ul>
+        <button class="btn gold" data-act="showoff">Показать новую Астру</button>
+      </div></li>
+      <li><h3>Комета прокрутки</h3><p>Золотая линия над шапкой показывает, сколько страницы вы уже пролетели.</p></li>
+      <li><h3>Искры от кликов</h3><p>Клик по небу высекает россыпь звёзд. Падающую звезду по-прежнему можно поймать и загадать желание.</p></li>
+      <li><h3>Астра в чате</h3><p>Попросите её потанцевать или спросите, что нового: она покажет этот раздел.</p></li>
+    </ol></details>
+  </section>
+
+  <section class="block wrap" id="releases">
+    <div class="head">
+      <h2>Релизы</h2>
+      <div class="tabs" id="filters" role="group" aria-label="Фильтр">
+        <button data-f="all" aria-pressed="true">Все</button>
+        <button data-f="game" aria-pressed="false">Игры</button>
+        <button data-f="app" aria-pressed="false">Программы</button>
+        <button data-f="other" aria-pressed="false">Другое</button>
+        <button data-f="fav" aria-pressed="false">Избранное</button>
+      </div>
+    </div>
+    <div class="releases" id="list"></div>
+  </section>
+
+  <section class="block wrap" id="constellation">
+    <div class="head"><div><h2>Созвездие релизов</h2><p>Каждый выпущенный проект зажигает звезду. Пустые звёзды ещё в разработке.</p></div></div>
+    <div class="panel sky-box"><canvas id="map" aria-label="Звёздная карта релизов"></canvas><div class="tip" id="tip" hidden></div></div>
+  </section>
+
+  <section class="block wrap" id="corp">
+    <div class="head"><h2>Корпорация</h2></div>
+    <div class="org">
+      <div class="node ceo panel"><b data-ceo></b><small>отдаёт приказы и выпускает релизы</small></div>
+      <div class="wire"></div>
+      <div class="node panel"><img id="orgFace" alt=""><b data-assistant></b><small>правая рука директора</small></div>
+      <div class="wire"></div>
+      <div class="depts" id="depts"></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="orders">
+    <div class="head"><h2>Приказы директора</h2></div>
+    <ul class="orders" id="newsList"></ul>
+  </section>
+
+  <section class="block wrap" id="pass">
+    <div class="head"><div><h2>Пропуск посетителя</h2><p>Именной пропуск в Purple star. Картинка создаётся в вашем браузере и никуда не отправляется.</p></div></div>
+    <div class="pass">
+      <form id="passForm">
+        <label class="field">Имя или ник<input type="text" id="passName" maxlength="22" placeholder="Гость"></label>
+        <label class="field">Отдел<select id="passDept"><option>Отдел игр</option><option>Отдел программ</option><option>Лаборатория</option><option>Гость директора</option></select></label>
+        <button class="btn gold" type="submit">Скачать пропуск</button>
+      </form>
+      <canvas id="passCanvas" width="1000" height="600" aria-label="Предпросмотр пропуска"></canvas>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Purple star: независимый проект-пародия. Не связан с GitHub и не одобрен им.</p>
+    <button class="secret" id="secretStar" aria-label="Звёздочка">✦</button>
+  </div>
+</footer>
+
+<div class="dock" id="dock" hidden>
+  <div class="say" id="dockSay" hidden></div>
+  <div class="dockface"><div class="slot" id="dockSlot"></div></div>
+</div>
+
+<div class="chat" id="chat" hidden role="dialog" aria-label="Чат с ассистенткой">
+  <header>
+    <img id="chatFace" alt="">
+    <div><b data-assistant></b><small>отвечает по заготовленным командам</small></div>
+    <button class="iconbtn" id="voiceBtn" aria-pressed="false" title="Голос" aria-label="Включить голос">♪</button>
+    <button class="iconbtn" data-act="chatClose" aria-label="Закрыть чат">✕</button>
+  </header>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chatForm"><label class="sr" for="chatInput">Сообщение</label><input type="text" id="chatInput" autocomplete="off" placeholder="Напишите что-нибудь"><button class="btn violet" type="submit">Отправить</button></form>
+</div>
+
+<dialog class="modal" id="authModal"><div class="panel">
+  <div class="mhead"><div><h2 id="authTitle">Вход</h2></div><button class="iconbtn" type="button" id="authClose" aria-label="Закрыть">✕</button></div>
+  <div class="tabs" id="authTabs" role="group" aria-label="Способ входа"><button type="button" data-m="in" aria-pressed="true">Войти</button><button type="button" data-m="up" aria-pressed="false">Регистрация</button><button type="button" data-m="link" aria-pressed="false">Ссылка на почту</button></div>
+  <form id="authForm" class="aform">
+    <label class="field">Почта<input type="text" id="aMail" inputmode="email" autocomplete="email" maxlength="120"></label>
+    <label class="field" id="aPassRow">Пароль<input type="password" id="aPass" autocomplete="current-password" maxlength="120"></label>
+    <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="btn gold" type="submit" id="aGo">Войти</button>
+    <button class="btn small" type="button" id="aForgot">Забыли пароль?</button>
+  </form>
+  <p class="note" id="authMsg" role="status"></p>
+  <div class="aalt"><div id="gBtn"></div><button class="btn" type="button" id="aGuest">Продолжить гостем</button></div>
+  <div id="aMe" hidden><p id="aMeText"></p><br><button class="btn danger" type="button" id="aOut">Выйти</button></div>
+</div></dialog>
+
+<dialog class="modal" id="relModal"><div class="panel" id="relBody"></div></dialog>
+
+<dialog class="player" id="player">
+  <div class="pbar"><b id="playTitle"></b><a class="btn small" id="playTab" target="_blank" rel="noopener">В новой вкладке</a><button class="btn small" id="playFull">Во весь экран</button><button class="btn small" id="playClose">Закрыть</button></div>
+  <iframe id="frame" title="Игра" sandbox="allow-scripts allow-pointer-lock allow-modals" allow="fullscreen; autoplay; gamepad"></iframe>
+  <small>В этом окне игра не сохраняет прогресс после закрытия.</small>
+</dialog>
+
+<dialog class="hq" id="hq" aria-label="Консоль директора">
+  <div class="hq-top"><svg width="26" height="26"><use href="#mark"/></svg><b>Штаб директора</b><button class="btn small" id="hqClose">Выйти из консоли</button></div>
+  <form class="gate" id="gate">
+    <h2>Только для директора</h2>
+    <label class="field">Пароль<input type="password" id="pwd" autocomplete="current-password"></label>
+    <button class="btn gold" type="submit">Войти</button>
+    <p class="err" id="gateErr" role="alert"></p>
+  </form>
+  <div class="hq-body" id="hqBody" hidden>
+    <div class="term">
+      <output id="termOut" aria-live="polite"></output>
+      <form id="termForm"><span aria-hidden="true">ceo $</span><label class="sr" for="termIn">Команда</label><input type="text" id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+    </div>
+    <div class="work">
+      <div class="tabs" id="hqTabs">
+        <button data-t="pub" aria-pressed="true">Новый релиз</button>
+        <button data-t="mine" aria-pressed="false">Мои релизы</button>
+        <button data-t="news" aria-pressed="false">Приказы</button>
+        <button data-t="gh" aria-pressed="false">Связь с GitHub</button>
+        <button data-t="help" aria-pressed="false">Инструкция</button>
+      </div>
+
+      <div data-p="pub">
+        <form class="form" id="pubForm">
+          <label class="drop" id="drop"><b>Перетащите файлы сюда</b><br>или нажмите, чтобы выбрать<input type="file" id="files" multiple></label>
+          <ul class="picked" id="picked"></ul>
+          <label class="field">Или ссылка на файл, если он лежит в другом месте<input type="url" id="fLink" placeholder="https://"></label>
+          <div class="two">
+            <label class="field">Название<input type="text" id="fName" required maxlength="70"></label>
+            <label class="field">Тип<select id="fType"><option value="game">Игра</option><option value="app">Программа</option><option value="other">Другое</option></select></label>
+          </div>
+          <div class="two">
+            <label class="field">Адрес (латиницей)<input type="text" id="fId" maxlength="50" placeholder="создастся сам"></label>
+            <label class="field">Версия<input type="text" id="fVer" value="1.0" required maxlength="20"></label>
+          </div>
+          <label class="field">Коротко о релизе<input type="text" id="fSum" maxlength="160"></label>
+          <label class="field">Подробное описание<textarea id="fAbout" rows="4"></textarea></label>
+          <label class="field">Что нового в этой версии<textarea id="fNotes" rows="2"></textarea></label>
+          <label class="field">Обложка (картинка, необязательно)<input type="file" id="fCover" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+          <div class="row">
+            <button class="btn gold" type="submit" value="public">Опубликовать для всех</button>
+            <button class="btn" type="submit" value="draft">Сохранить черновик</button>
+          </div>
+          <p class="note">Черновик виден только в этом браузере. Чтобы релиз увидели все, один раз настройте вкладку «Связь с GitHub».</p>
+        </form>
+      </div>
+
+      <div data-p="mine" hidden><div id="mine"></div><div class="row" style="margin-top:16px"><button class="btn small" id="exportBtn">Скачать catalog.json</button></div></div>
+
+      <div data-p="news" hidden>
+        <form class="form" id="newsForm">
+          <label class="field">Текст приказа<textarea id="newsText" rows="3" required maxlength="600"></textarea></label>
+          <div class="row"><button class="btn gold" type="submit" value="public">Объявить всем</button><button class="btn" type="submit" value="draft">Сохранить черновик</button></div>
+        </form>
+        <div id="newsMine" style="margin-top:18px"></div>
+      </div>
+
+      <div data-p="gh" hidden>
+        <form class="form" id="ghForm">
+          <div class="two">
+            <label class="field">Владелец (ваш логин)<input type="text" id="ghOwner" autocomplete="off"></label>
+            <label class="field">Репозиторий<input type="text" id="ghRepo" autocomplete="off"></label>
+          </div>
+          <div class="two">
+            <label class="field">Ветка<input type="text" id="ghBranch" autocomplete="off"></label>
+            <label class="field">Папка сайта (пусто, если корень)<input type="text" id="ghFolder" autocomplete="off"></label>
+          </div>
+          <label class="field">Токен доступа<input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_…"></label>
+          <div class="row"><button class="btn gold" type="submit">Проверить связь</button><button class="btn" type="button" id="ghForget">Забыть токен</button></div>
+          <p class="note">Токен хранится только до закрытия вкладки и отправляется только на api.github.com. Никому его не показывайте.</p>
+        </form>
+      </div>
+
+      <div data-p="help" hidden>
+        <div class="guide">
+          <h3>Как сделать сайт общим и включить публикацию</h3>
+          <ol>
+            <li>Создайте на github.com публичный репозиторий, например <code>purple-star</code>.</li>
+            <li>Загрузите в него этот <code>index.html</code>.</li>
+            <li>Откройте Settings, затем Pages. Выберите Deploy from a branch, ветку <code>main</code>, папку <code>/ (root)</code> и сохраните.</li>
+            <li>Откройте Settings своего аккаунта, затем Developer settings, Personal access tokens, Fine-grained tokens. Создайте токен только для этого репозитория с правом Contents: Read and write.</li>
+            <li>Зайдите на свой сайт, откройте консоль, вставьте токен во вкладке «Связь с GitHub» и нажмите «Проверить связь».</li>
+            <li>Публикуйте. Через пару минут релиз увидят все посетители.</li>
+          </ol>
+          <p class="note">Консоль принимает для публикации файлы до 50 МБ. Файл побольше разместите отдельно и вставьте ссылку.</p>
+          <h3 style="margin-top:20px">Как открыть консоль</h3>
+          <p>Клавиша <code>`</code> (она же <code>ё</code>), адрес сайта с <code>#hq</code> в конце или пять нажатий на звёздочку внизу страницы.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript><p style="padding:20px">Для работы сайта включите JavaScript.</p></noscript>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   АСТРА — 3D-маскот Purple star. Чистый WebGL, без библиотек.
+   Вся модель строится кодом: тело, волосы, одежда, лицо, анимации.
+   ════════════════════════════════════════════════════════════════════ */
+const Mascot = (() => {
+  'use strict';
+
+  /* ── векторы и матрицы ─────────────────────────────────────────── */
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  const M = {
+    id: () => [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1],
+    mul(a, b) {
+      const o = new Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+        o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      return o;
+    },
+    t: (x, y, z) => [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1],
+    s: (x, y, z) => [x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1],
+    rx: a => { const c = Math.cos(a), s = Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; },
+    ry: a => { const c = Math.cos(a), s = Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; },
+    rz: a => { const c = Math.cos(a), s = Math.sin(a); return [c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]; },
+    persp(fov, asp, n, f) {
+      const k = 1 / Math.tan(fov / 2);
+      return [k/asp,0,0,0, 0,k,0,0, 0,0,(f+n)/(n-f),-1, 0,0,2*f*n/(n-f),0];
+    },
+    chain: (...m) => m.reduce((a, b) => M.mul(a, b)),
+    /* поворот вокруг точки-сустава */
+    pivot: (p, rx, ry, rz) => M.chain(M.t(p[0], p[1], p[2]), M.rz(rz), M.ry(ry), M.rx(rx), M.t(-p[0], -p[1], -p[2]))
+  };
+
+  /* ── генераторы геометрии ──────────────────────────────────────── */
+  function grid(nu, nv, fn, opt = {}) {
+    const pos = [], uv = [], sway = [], idx = [];
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+      const u = i / nu, v = j / nv, p = fn(u, v);
+      pos.push(p[0], p[1], p[2]); uv.push(u, v);
+      sway.push(opt.sway ? opt.sway(u, v, p) : 0);
+    }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+      const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1;
+      idx.push(a, b, c, b, d, c);
+    }
+    return finish({ pos, uv, sway, idx }, opt.open);
+  }
+
+  /* нормали (с «сваркой» швов) и правильное направление граней */
+  function finish(g, open) {
+    const n = g.pos.length / 3, acc = new Map(), keys = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const k = Math.round(g.pos[i*3]*2e4) + ',' + Math.round(g.pos[i*3+1]*2e4) + ',' + Math.round(g.pos[i*3+2]*2e4);
+      keys[i] = k; if (!acc.has(k)) acc.set(k, [0,0,0]);
+    }
+    const P = i => [g.pos[i*3], g.pos[i*3+1], g.pos[i*3+2]];
+    let vol = 0, outward = 0, cen = [0,0,0];
+    for (let i = 0; i < n; i++) cen = add(cen, P(i));
+    cen = mul(cen, 1 / n);
+    for (let t = 0; t < g.idx.length; t += 3) {
+      const a = g.idx[t], b = g.idx[t+1], c = g.idx[t+2];
+      const A = P(a), B = P(b), C = P(c);
+      const fnr = cross(sub(B, A), sub(C, A));
+      vol += dot(sub(A, cen), cross(sub(B, cen), sub(C, cen)));
+      outward += dot(fnr, sub(mul(add(add(A, B), C), 1/3), cen));
+      for (const v of [a, b, c]) { const s = acc.get(keys[v]); s[0] += fnr[0]; s[1] += fnr[1]; s[2] += fnr[2]; }
+    }
+    const flip = (open ? outward : vol) < 0;
+    if (flip) for (let t = 0; t < g.idx.length; t += 3) { const x = g.idx[t+1]; g.idx[t+1] = g.idx[t+2]; g.idx[t+2] = x; }
+    g.nrm = [];
+    for (let i = 0; i < n; i++) { const v = norm(acc.get(keys[i])); g.nrm.push(...(flip ? mul(v, -1) : v)); }
+    return g;
+  }
+
+  function merge(list) {
+    const o = { pos: [], nrm: [], uv: [], sway: [], idx: [] };
+    let base = 0;
+    for (const g of list) {
+      o.pos.push(...g.pos); o.nrm.push(...g.nrm); o.uv.push(...g.uv); o.sway.push(...g.sway);
+      for (const i of g.idx) o.idx.push(i + base);
+      base += g.pos.length / 3;
+    }
+    return o;
+  }
+
+  /* сплайн Катмулла–Рома по списку чисел или точек */
+  function spline(pts, t) {
+    const n = pts.length - 1, s = Math.min(n - 1, Math.floor(t * n)), f = t * n - s;
+    const p0 = pts[Math.max(0, s - 1)], p1 = pts[s], p2 = pts[s + 1], p3 = pts[Math.min(n, s + 2)];
+    return p1.map((_, k) => 0.5 * (2*p1[k] + (p2[k]-p0[k])*f + (2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*f*f + (3*p1[k]-p0[k]-3*p2[k]+p3[k])*f*f*f));
+  }
+
+  /* труба вдоль кривой: radius(t) -> [полуширина, полутолщина] */
+  function tube(path, radius, opt = {}) {
+    const nu = opt.nu || 18, nv = opt.nv || 24;
+    const frames = [];
+    for (let j = 0; j <= nv; j++) {
+      const t = j / nv, p = spline(path, t);
+      const T = norm(sub(spline(path, Math.min(1, t + 0.01)), spline(path, Math.max(0, t - 0.01))));
+      let O = opt.out ? opt.out(p) : [0, 0, 1];
+      O = sub(O, mul(T, dot(O, T)));
+      if (Math.hypot(...O) < 1e-4) O = sub([1,0,0], mul(T, T[0]));
+      O = norm(O);
+      frames.push({ p, O, S: norm(cross(T, O)), T });
+    }
+    return grid(nu, nv, (u, v) => {
+      const f = frames[Math.round(v * nv)], [w, h] = radius(v), a = u * Math.PI * 2;
+      return add(f.p, add(mul(f.S, Math.cos(a) * w), mul(f.O, Math.sin(a) * h)));
+    }, { sway: opt.sway });
+  }
+
+  /* радиусы по контрольным точкам, с закрытыми концами */
+  const prof = (list, cap = 0.035) => v => {
+    const r = spline(list.map(x => Array.isArray(x) ? x : [x, x]), v);
+    const e = Math.min(1, Math.min(v, 1 - v) / cap), k = Math.sqrt(Math.max(0, 1 - (1 - e) * (1 - e)));
+    return [r[0] * k, r[1] * k];
+  };
+
+  const ellipsoid = (c, rx, ry, rz, nu = 20, nv = 14) => grid(nu, nv, (u, v) => {
+    const a = u * Math.PI * 2, b = v * Math.PI;
+    return [c[0] + rx * Math.sin(b) * Math.sin(a), c[1] + ry * Math.cos(b), c[2] + rz * Math.sin(b) * Math.cos(a)];
+  });
+
+  const torus = (c, R, r, nu = 72, nv = 8, tilt = 0) => grid(nu, nv, (u, v) => {
+    const a = u * Math.PI * 2, b = v * Math.PI * 2, x = (R + r * Math.cos(b)) * Math.sin(a), z = (R + r * Math.cos(b)) * Math.cos(a), y = r * Math.sin(b);
+    return [c[0] + x, c[1] + y * Math.cos(tilt) - z * Math.sin(tilt), c[2] + y * Math.sin(tilt) + z * Math.cos(tilt)];
+  });
+
+  /* объёмная звезда: центр, радиус, толщина, повороты */
+  function starGeo(c, R, depth, yaw = 0, pitch = 0, points = 5, inner = 0.46) {
+    const N = points * 2;
+    const g = grid(N, 4, (u, v) => {
+      const i = Math.round(u * N), a = i / N * Math.PI * 2, r = (i % 2 ? R * inner : R);
+      const j = Math.round(v * 4);
+      const k = j === 0 || j === 4 ? 0 : (j === 2 ? 1.04 : 1);
+      const z = j === 0 ? depth : j === 1 ? depth * 0.5 : j === 2 ? 0 : j === 3 ? -depth * 0.5 : -depth;
+      let p = [Math.sin(a) * r * k, Math.cos(a) * r * k, z];
+      p = [p[0], p[1] * Math.cos(pitch) - p[2] * Math.sin(pitch), p[1] * Math.sin(pitch) + p[2] * Math.cos(pitch)];
+      p = [p[0] * Math.cos(yaw) + p[2] * Math.sin(yaw), p[1], -p[0] * Math.sin(yaw) + p[2] * Math.cos(yaw)];
+      return add(c, p);
+    });
+    return g;
+  }
+
+  /* ── форма головы ──────────────────────────────────────────────── */
+  const HC = [0, 1.452, 0], HA = 0.118, HB = 0.135, HZ = 0.116;
+  function headPoint(theta, phi, k = 1) {
+    const sx = Math.sin(theta) * Math.sin(phi), sy = Math.cos(theta), sz = Math.sin(theta) * Math.cos(phi);
+    let x = HA * sx, y = HB * sy, z = HZ * sz;
+    if (sy < 0) {
+      const t = -sy;
+      x *= 1 - 0.34 * Math.pow(t, 2.2) * (sz > 0 ? 1 : 0.5);
+      z += HZ * 0.34 * t * t * (sz >= 0 ? 1 : Math.max(0, 1 + sz));
+    }
+    return [HC[0] + x * k, HC[1] + y * k, HC[2] + z * k];
+  }
+  const D = Math.PI / 180;
+  const onHead = (th, ph, k = 1.1) => headPoint(th * D, ph * D, k);
+
+  /* ── сборка персонажа ──────────────────────────────────────────── */
+  function buildModel() {
+    const parts = [];
+    const part = (node, geo, mat) => parts.push({ node, geo, mat });
+    const skin = { color: [1.0, 0.865, 0.815], shade: [0.93, 0.74, 0.80], outline: 0.0019 };
+
+    /* голова и шея */
+    part('head', grid(56, 44, (u, v) => headPoint(v * Math.PI, u * Math.PI * 2 + Math.PI)), { ...skin, mode: 1 });
+    part('body', tube([[0,1.235,-0.008],[0,1.29,-0.006],[0,1.37,-0.004]], prof([0.037,0.029,0.032]), {}), skin);
+
+    /* ── волосы ── */
+    const out = p => sub(p, [HC[0], Math.min(p[1], HC[1] - 0.02), HC[2] - 0.01]);
+    const hairMat = { color: [0.45, 0.27, 0.80], shade: [0.62, 0.50, 0.85], mode: 4, outline: 0.0021 };
+    const lock = (pts, w, opt = {}) => tube(pts, v => {
+      const k = Math.max(0, 1 - Math.pow(v, opt.taper || 2.1)) * (0.45 + 0.55 * Math.min(1, v * 3.5));
+      return [w * k, w * k * (opt.th || 0.34) + 0.0002];
+    }, { out, nu: 12, nv: opt.nv || 26, sway: (u, v) => (opt.sway || 0) * v * v });
+
+    /* шапочка волос с линией роста */
+    const hairline = a => {
+      const keys = [[0,52],[40,58],[70,86],[90,106],[130,128],[180,134]];
+      for (let i = 1; i < keys.length; i++) if (a <= keys[i][0]) {
+        const [a0, t0] = keys[i-1], [a1, t1] = keys[i];
+        return lerp(t0, t1, (a - a0) / (a1 - a0));
+      }
+      return 134;
+    };
+    const cap = grid(72, 30, (u, v) => {
+      const phi = u * 360 - 180;
+      return headPoint(v * hairline(Math.abs(phi)) * D, phi * D, 1.085);
+    }, { open: true });
+    part('head', cap, { ...hairMat, double: true });
+
+    const locks = [];
+    /* чёлка: [угол корня, угол середины, угол кончика, высота кончика, ширина] */
+    [[-30,-58,-66,92,0.026], [-18,-43,-50,86,0.027], [-6,-29,-35,81,0.027], [6,-15,-20,85,0.028],
+     [12,-1,-6,88,0.026], [14,14,8,79,0.021], [18,24,26,83,0.027], [24,38,42,81,0.027], [30,52,60,91,0.026]]
+      .forEach(([a, b, c, t, w], i) => locks.push(lock(
+        [onHead(14, a, 1.07), onHead(38, (a + b) / 2, 1.15), onHead(62, b, 1.15 + (i % 2) * 0.012), onHead(t, c, 1.095)], w, { taper: 2.6 })));
+    /* пряди у лица */
+    for (const s of [-1, 1]) {
+      locks.push(lock([onHead(30, 50 * s, 1.08), onHead(70, 66 * s, 1.17), [0.116 * s, 1.37, 0.066], [0.112 * s, 1.27, 0.084], [0.09 * s, 1.14, 0.108]], 0.025, { sway: 0.55, nv: 34 }));
+      locks.push(lock([onHead(36, 66 * s, 1.07), onHead(80, 80 * s, 1.16), [0.128 * s, 1.36, 0.022], [0.14 * s, 1.27, 0.04], [0.128 * s, 1.185, 0.068]], 0.019, { sway: 0.5, nv: 30 }));
+    }
+    /* длинные волосы сзади */
+    for (let i = 0; i <= 14; i++) {
+      const ph = 78 + i * (204 / 14), r = ph * D, sx = Math.sin(r), cz = Math.cos(r);
+      const back = z => Math.min(cz * z, -0.028) - 0.05;
+      const wave = (i % 2 ? 1 : -1), len = 0.90 + 0.05 * ((i * 7) % 3) - 0.07 * Math.max(0, -cz);
+      locks.push(lock([onHead(24, ph, 1.07), onHead(78, ph, 1.17), onHead(118, ph, 1.2),
+        [sx * 0.135 + wave * 0.012, 1.215, back(0.105)], [sx * 0.158 - wave * 0.014, 1.085, back(0.12)],
+        [sx * 0.135 + wave * 0.022, len, back(0.125)]], 0.041, { sway: 0.9, nv: 40, th: 0.3, taper: 2.4 }));
+    }
+    /* боковой хвост */
+    const tie = onHead(54, 102, 1.17);
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * Math.PI * 2, dx = Math.cos(a) * 0.022, dz = Math.sin(a) * 0.028;
+      locks.push(lock([tie, [tie[0] + 0.052 + dx * 0.7, tie[1] + 0.012 + dz * 0.35, tie[2] - 0.012 + dz * 0.6],
+        [0.21 + dx * 1.2, 1.40, -0.03 + dz], [0.222 + dx, 1.27 - (i % 3) * 0.012, -0.012 + dz],
+        [0.19 + dx * 2.1 + (i % 2) * 0.022, 1.07 + ((i * 5) % 4) * 0.028, 0.0 + dz * 1.5]], 0.027, { sway: 1.5, nv: 36, th: 0.55 }));
+    }
+    /* прядка-антенна */
+    locks.push(lock([onHead(8, -10, 1.07), [-0.004, 1.625, 0.016], [0.035, 1.642, 0.032], [0.07, 1.612, 0.05]], 0.0085, { th: 0.5, sway: 0.35 }));
+    part('head', merge(locks), hairMat);
+
+    /* заколки-звёзды и резинка */
+    const gold = { color: [1.0, 0.80, 0.30], shade: [0.88, 0.62, 0.55], outline: 0.0016 };
+    part('head', ellipsoid([tie[0] + 0.006, tie[1], tie[2]], 0.017, 0.022, 0.022), { ...gold, slot: 'trim' });
+    part('head', starGeo([tie[0] + 0.016, tie[1] + 0.012, tie[2] + 0.026], 0.036, 0.007, 42 * D), gold);
+    const clip = onHead(55, 41, 1.215);
+    part('head', starGeo(clip, 0.017, 0.004, 40 * D, -0.25), gold);
+    part('head', starGeo(add(clip, [0.012, -0.024, -0.004]), 0.0085, 0.003, 46 * D, -0.2), gold);
+
+    /* гарнитура ассистента */
+    const dark = { color: [0.19, 0.12, 0.34], shade: [0.6, 0.55, 0.8], outline: 0.0017 };
+    const glow = { color: [0.55, 0.95, 1.0], mode: 7, outline: 0 };
+    part('head', ellipsoid([-0.128, 1.427, 0.004], 0.016, 0.033, 0.03), dark);
+    part('head', rotRing([-0.144, 1.427, 0.004], 0.018, 0.0032), glow);
+    part('head', tube([[-0.136,1.412,0.016],[-0.134,1.365,0.07],[-0.103,1.351,0.112],[-0.068,1.356,0.126]], prof([0.0042,0.0036,0.0032,0.003]), { nu: 8 }), dark);
+    part('head', ellipsoid([-0.062, 1.357, 0.127], 0.009, 0.007, 0.007, 12, 8), glow);
+    part('head', tube([[-0.128,1.455,0.0],[-0.118,1.535,0.004],[-0.074,1.585,0.01]], prof([0.005,0.005,0.004]), { nu: 8 }), dark);
+
+    /* ── торс ── */
+    const rings = [[0.80,0.02,0.02,0],[0.83,0.098,0.074,0],[0.87,0.119,0.090,0],[0.93,0.097,0.072,0],[0.985,0.080,0.059,0],[1.045,0.087,0.065,0.003],[1.11,0.105,0.083,0.011],[1.165,0.110,0.078,0.006],[1.215,0.126,0.062,-0.003],[1.248,0.100,0.050,-0.007],[1.268,0.040,0.034,-0.008],[1.272,0.012,0.012,-0.008]];
+    part('body', grid(56, 66, (u, v) => {
+      const r = spline(rings, v), a = u * Math.PI * 2 + Math.PI;
+      return [Math.sin(a) * r[1], r[0], Math.cos(a) * r[2] + r[3]];
+    }), { color: [0.22, 0.12, 0.45], shade: [0.62, 0.52, 0.82], mode: 2, outline: 0.0022, slot: 'jacket' });
+
+    /* воротник, брошь, галстук */
+    const white = { color: [0.97, 0.95, 1.0], shade: [0.78, 0.72, 0.92], outline: 0.0016 };
+    for (const s of [-1, 1]) {
+      part('body', tube([[0.006 * s, 1.264, 0.034], [0.034 * s, 1.250, 0.05], [0.052 * s, 1.218, 0.072]], v => [0.016 * (1 - v) + 0.001, 0.004], { nu: 10, nv: 10 }), white);
+      part('body', tube([[0.004 * s, 1.203, 0.083], [0.022 * s, 1.17, 0.093], [0.03 * s, 1.12, 0.103]], v => [0.0035 + 0.007 * v * (1 - v * v * v), 0.0025], { nu: 8, nv: 14, sway: (u, v) => 0.12 * v }), { ...gold, slot: 'ribbon' });
+    }
+    part('body', starGeo([0, 1.207, 0.088], 0.023, 0.006, 0, -0.2), gold);
+
+    /* пояс */
+    part('body', grid(56, 4, (u, v) => {
+      const a = u * Math.PI * 2, y = 0.962 + v * 0.03, r = spline(rings, findV(rings, y));
+      const bulge = 1.075 + 0.02 * Math.sin(v * Math.PI);
+      return [Math.sin(a) * r[1] * bulge, y, Math.cos(a) * r[2] * bulge + r[3]];
+    }, { open: true }), { ...dark, double: true });
+    part('body', starGeo([0, 0.977, 0.074], 0.019, 0.005), gold);
+
+    /* юбка со складками */
+    const PL = 18;
+    part('body', grid(PL * 8, 16, (u, v) => {
+      const a = u * Math.PI * 2, f = (u * PL) % 1;
+      const pleat = f < 0.75 ? f / 0.75 : (1 - f) / 0.25;
+      const k = Math.pow(v, 0.72), rx = lerp(0.088, 0.212, k), rz = lerp(0.067, 0.172, k);
+      const m = 1 + (pleat - 0.5) * 0.15 * v;
+      return [Math.sin(a) * rx * m, 0.972 - v * 0.325 + 0.006 * Math.sin(a * 3) * v, Math.cos(a) * rz * m];
+    }, { open: true, sway: (u, v) => 0.32 * v * v }), { color: [0.28, 0.15, 0.55], shade: [0.60, 0.50, 0.82], mode: 3, outline: 0.002, double: true, slot: 'skirt' });
+
+    /* ── ноги и сапоги ── */
+    const tights = { color: [0.17, 0.10, 0.30], shade: [0.62, 0.54, 0.84], outline: 0.002, mode: 6 };
+    const boot = { color: [0.93, 0.90, 1.0], shade: [0.70, 0.62, 0.90], outline: 0.0022, mode: 5, slot: 'boots' };
+    for (const s of [-1, 1]) {
+      part('body', tube([[0.058*s,0.90,-0.002],[0.062*s,0.76,0.0],[0.058*s,0.60,0.002],[0.054*s,0.49,0.005],[0.057*s,0.38,-0.004],[0.060*s,0.22,-0.008],[0.061*s,0.085,-0.01]],
+        prof([0.052,0.054,0.043,0.032,0.037,0.027,0.021]), { nv: 48, nu: 24 }), tights);
+      part('body', tube([[0.057*s,0.37,-0.004],[0.059*s,0.27,-0.009],[0.061*s,0.15,-0.009],[0.062*s,0.055,-0.008]],
+        prof([0.045,0.04,0.031,0.034], 0.012), { nv: 30, nu: 28 }), boot);
+      part('body', torus([0.057*s,0.364,-0.004], 0.043, 0.0058, 36, 8), { ...gold, slot: 'trim' });
+      part('body', tube([[0.062*s,0.052,-0.043],[0.063*s,0.05,0.005],[0.067*s,0.037,0.055],[0.069*s,0.031,0.095]],
+        prof([[0.032,0.036],[0.035,0.037],[0.033,0.024],[0.025,0.017]], 0.16), { out: () => [0,1,0], nu: 20, nv: 24 }), boot);
+      part('body', tube([[0.062*s,0.012,-0.047],[0.065*s,0.012,0.02],[0.069*s,0.012,0.099]],
+        prof([[0.033,0.012],[0.034,0.012],[0.025,0.011]], 0.12), { out: () => [0,1,0], nu: 20, nv: 18 }), dark);
+      part('body', starGeo([0.076*s, 0.322, 0.033], 0.013, 0.004, 0.55 * s), gold);
+    }
+
+    /* ── руки (L = слева на экране, R = справа) ── */
+    const sleeve = { color: [0.22, 0.12, 0.45], shade: [0.62, 0.52, 0.82], outline: 0.0022, mode: 0, slot: 'jacket' };
+    const J = {};
+    for (const [n, s] of [['L', -1], ['R', 1]]) {
+      const S = [0.128*s, 1.205, -0.006], E = [0.168*s, 1.038, -0.012], W = [0.184*s, 0.882, 0.008];
+      J[n] = { S, E, W };
+      part('arm' + n, ellipsoid([0.125*s, 1.2, -0.006], 0.037, 0.04, 0.037), sleeve);
+      part('arm' + n, tube([S, [0.152*s,1.12,-0.012], E], prof([0.034,0.029,0.027], 0.1), { nv: 18 }), sleeve);
+      part('fore' + n, tube([[0.167*s,1.05,-0.012], E, [0.176*s,0.96,-0.002], [0.183*s,0.893,0.007]],
+        prof([0.026,0.027,0.028,0.032], 0.03), { nv: 28 }), { ...sleeve, mode: 8 });
+      part('fore' + n, tube([[0.181*s,0.915,0.004], W, [0.186*s,0.862,0.011]], prof([0.017,0.0155,0.018], 0.08), { nv: 10 }), skin);
+      /* кисть с пальцами */
+      const hand = [tube([[0.185*s,0.872,0.01],[0.187*s,0.848,0.013],[0.188*s,0.828,0.015]], prof([[0.011,0.017],[0.0105,0.022],[0.008,0.019]], 0.18), { out: () => [0,0,1], nu: 16, nv: 12 })];
+      for (let f = 0; f < 4; f++) {
+        const z = 0.029 - f * 0.0105, len = [0.037, 0.043, 0.04, 0.031][f];
+        hand.push(tube([[0.188*s,0.834,z],[0.187*s,0.834-len*0.6,z+0.002],[0.182*s,0.834-len,z+0.003]], prof([0.0056,0.005,0.0043], 0.14), { nu: 8, nv: 10 }));
+      }
+      hand.push(tube([[0.184*s,0.86,0.022],[0.178*s,0.842,0.038],[0.174*s,0.822,0.043]], prof([0.0075,0.0062,0.005], 0.14), { nu: 8, nv: 10 }));
+      part('fore' + n, merge(hand), skin);
+    }
+
+    /* ── спутник-звёздочка, подиум, орбита ── */
+    part('pet', starGeo([0, 0, 0], 0.052, 0.014, 0, 0, 4, 0.28), { color: [0.80, 0.64, 1.0], shade: [0.7, 0.55, 0.9], outline: 0.0024 });
+    part('pet', ellipsoid([0, 0, 0], 0.014, 0.014, 0.019, 14, 10), { color: [0.62, 0.96, 1.0], mode: 7 });
+    part('pet', torus([0, 0, 0], 0.056, 0.0022, 48, 6, 0.55), { color: [1.0, 0.82, 0.38], mode: 7 });
+
+    part('stage', grid(72, 8, (u, v) => {
+      const a = u * Math.PI * 2, r = spline([[0,-0.07],[0.30,-0.07],[0.345,-0.052],[0.345,-0.014],[0.325,-0.002],[0,-0.002]], v);
+      return [Math.sin(a) * r[0], r[1], Math.cos(a) * r[0]];
+    }), { color: [0.25, 0.14, 0.50], shade: [0.6, 0.5, 0.85], outline: 0.003 });
+    part('stage', torus([0,-0.032,0], 0.347, 0.0055), { color: [0.78, 0.58, 1.0], mode: 7 });
+    part('stage', torus([0,0.001,0], 0.268, 0.0032), { color: [0.78, 0.58, 1.0], mode: 7 });
+    part('stage', starGeo([0, 0.0, 0], 0.235, 0.0035, 0, -Math.PI / 2), { color: [0.48, 0.28, 0.86], mode: 7 });
+    part('orbit', torus([0,0,0], 0.43, 0.0022, 120, 6), { color: [1.0, 0.82, 0.38], mode: 7 });
+    for (const a of [0.4, 2.5, 4.4]) part('orbit', starGeo([Math.sin(a) * 0.43, 0, Math.cos(a) * 0.43], 0.017, 0.006, a), { color: [1.0, 0.86, 0.45], mode: 7 });
+
+    /* нимб из звёзд и звёздная пыль */
+    const sun = { color: [1.0, 0.84, 0.40], mode: 7 };
+    part('halo', torus([0, 0, 0], 0.095, 0.0028, 64, 6), sun);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; part('halo', starGeo([Math.sin(a) * 0.095, 0, Math.cos(a) * 0.095], 0.016, 0.005, a), sun); }
+    const dust = [];
+    for (let i = 0; i < 26; i++) {
+      const a = i * 2.399, r = 0.27 + ((i * 37) % 10) / 10 * 0.3, y = 0.12 + ((i * 53) % 17) / 17 * 1.5;
+      dust.push(starGeo([Math.sin(a) * r, y, Math.cos(a) * r], 0.006 + (i % 3) * 0.0032, 0.003, a, 0, 4, 0.3));
+    }
+    part('dust', merge(dust), { color: [1.0, 0.88, 0.50], mode: 7 });
+
+    return { parts, J };
+
+    function rotRing(c, R, r) {
+      return grid(32, 6, (u, v) => {
+        const a = u * Math.PI * 2, b = v * Math.PI * 2, rr = R + r * Math.cos(b);
+        return [c[0] + r * Math.sin(b), c[1] + rr * Math.cos(a), c[2] + rr * Math.sin(a)];
+      });
+    }
+    function findV(list, y) {
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (spline(list, m)[0] < y) lo = m; else hi = m; }
+      return lo;
+    }
+  }
+
+  /* ── лицо: рисуется на 2D-холсте и натягивается на голову ──────── */
+  function drawFace(ctx, st) {
+    const S = 1024, X = n => (n + 1) * S / 2, Y = n => (1 - n) * S / 2, W = n => n * S / 2;
+    ctx.clearRect(0, 0, S, S);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const ink = '#38184f';
+    const ell = (x, y, rx, ry, fill) => { ctx.beginPath(); ctx.ellipse(X(x), Y(y), W(rx), W(ry), 0, 0, 7); ctx.fillStyle = fill; ctx.fill(); };
+    const stroke = (w, c) => { ctx.lineWidth = W(w); ctx.strokeStyle = c; ctx.stroke(); };
+    const M_ = (x, y) => ctx.moveTo(X(x), Y(y));
+    const Q = (a, b, x, y) => ctx.quadraticCurveTo(X(a), Y(b), X(x), Y(y));
+
+    for (const s of [-1, 1]) {
+      /* румянец */
+      const bx = s * 0.57, by = -0.47;
+      const g = ctx.createRadialGradient(X(bx), Y(by), 0, X(bx), Y(by), W(0.2));
+      const a = st.blush ? 0.75 : 0.4;
+      g.addColorStop(0, `rgba(255,105,150,${a})`); g.addColorStop(1, 'rgba(255,105,150,0)');
+      ctx.fillStyle = g; ctx.fillRect(X(bx) - W(0.2), Y(by) - W(0.2), W(0.4), W(0.4));
+      if (st.blush) for (let i = -1; i <= 1; i++) { ctx.beginPath(); M_(bx + i * 0.055 + 0.015, by + 0.03); ctx.lineTo(X(bx + i * 0.055 - 0.015), Y(by - 0.03)); stroke(0.009, 'rgba(214,70,120,.75)'); }
+
+      const cx = s * 0.425, cy = -0.19, w = 0.255, h = 0.215;
+      const mode = (st.eyes === 'wink') ? (s === 1 ? 'happy' : 'open') : st.eyes;
+      /* бровь */
+      ctx.beginPath(); const lift = st.eyes === 'wide' ? 0.05 : 0;
+      M_(cx - s * w * 0.72, cy + h + 0.12 + lift); Q(cx + s * 0.02, cy + h + 0.215 + lift, cx + s * w * 0.9, cy + h + 0.14 + lift);
+      stroke(0.022, '#5b3590');
+
+      if (mode === 'happy' || mode === 'closed' || mode === 'sleep') {
+        ctx.beginPath();
+        const up = mode === 'happy' ? 1 : -1;
+        M_(cx - w * 0.9, cy - 0.04); Q(cx, cy - 0.04 + up * 0.17, cx + w * 0.9, cy - 0.04);
+        stroke(0.043, ink);
+        ctx.beginPath(); M_(cx + s * w * 0.85, cy - 0.045); Q(cx + s * w * 1.0, cy - 0.04, cx + s * w * 1.12, cy - 0.085 + (up > 0 ? 0 : 0.01)); stroke(0.025, ink);
+        continue;
+      }
+      const inX = cx - s * w, outX = cx + s * w;
+      const eyePath = () => {
+        ctx.beginPath(); M_(inX, cy + 0.01);
+        ctx.bezierCurveTo(X(cx - s * w * 0.72), Y(cy + h * 1.08), X(cx + s * w * 0.55), Y(cy + h * 1.2), X(outX), Y(cy + h * 0.38));
+        ctx.bezierCurveTo(X(cx + s * w * 0.92), Y(cy - h * 0.62), X(cx + s * w * 0.35), Y(cy - h * 1.02), X(cx - s * w * 0.08), Y(cy - h * 1.0));
+        ctx.bezierCurveTo(X(cx - s * w * 0.62), Y(cy - h * 0.92), X(cx - s * w * 0.9), Y(cy - h * 0.45), X(inX), Y(cy + 0.01));
+        ctx.closePath();
+      };
+      ctx.save(); eyePath(); ctx.fillStyle = '#fffafd'; ctx.fill(); ctx.clip();
+      const ix = cx + st.gx * 0.045, iy = cy - 0.012 + st.gy * 0.035;
+      const irx = w * (st.eyes === 'wide' ? 0.55 : 0.665), iry = h * (st.eyes === 'wide' ? 0.82 : 1.0);
+      const ig = ctx.createLinearGradient(0, Y(iy + iry), 0, Y(iy - iry));
+      ig.addColorStop(0, '#43106b'); ig.addColorStop(0.34, '#8a2f9a'); ig.addColorStop(0.66, '#f08a2c'); ig.addColorStop(1, '#ffe985');
+      ell(ix, iy, irx, iry, ig);
+      ctx.beginPath(); ctx.ellipse(X(ix), Y(iy), W(irx), W(iry), 0, 0, 7); stroke(0.017, '#39105a');
+      for (let i = -4; i <= 4; i++) { ctx.beginPath(); const a = -Math.PI / 2 + i * 0.22; M_(ix + Math.cos(a) * irx * 0.52, iy + Math.sin(a) * iry * 0.52); ctx.lineTo(X(ix + Math.cos(a) * irx * 0.86), Y(iy + Math.sin(a) * iry * 0.86)); stroke(0.006, 'rgba(255,240,170,.75)'); }
+      ell(ix, iy + 0.008, irx * 0.40, iry * 0.46, '#2b0a3d');
+      const sh = ctx.createLinearGradient(0, Y(cy + h * 1.1), 0, Y(cy + h * 0.2));
+      sh.addColorStop(0, 'rgba(60,20,110,.62)'); sh.addColorStop(1, 'rgba(60,20,110,0)');
+      ctx.fillStyle = sh; ctx.fillRect(X(cx - w * 1.2), Y(cy + h * 1.3), W(w * 2.4), W(h * 1.2));
+      ell(ix - 0.07, iy + 0.088, 0.052, 0.06, '#fff');
+      ell(ix + 0.075, iy - 0.105, 0.024, 0.026, 'rgba(255,255,255,.92)');
+      /* фирменный блик-звёздочка */
+      const sx = ix + 0.068, sy = iy + 0.005, r = 0.047;
+      ctx.beginPath(); M_(sx, sy + r); Q(sx, sy, sx + r, sy); Q(sx, sy, sx, sy - r); Q(sx, sy, sx - r, sy); Q(sx, sy, sx, sy + r); ctx.fillStyle = '#fff6c4'; ctx.fill();
+      ctx.restore();
+      /* ресницы */
+      ctx.beginPath(); M_(inX - s * 0.006, cy + 0.02);
+      ctx.bezierCurveTo(X(cx - s * w * 0.72), Y(cy + h * 1.13), X(cx + s * w * 0.55), Y(cy + h * 1.27), X(outX + s * 0.012), Y(cy + h * 0.42));
+      Q(outX + s * 0.04, cy + h * 0.45, outX + s * 0.068, cy + h * 0.62);
+      Q(outX + s * 0.05, cy + h * 0.3, outX - s * 0.002, cy + h * 0.22);
+      ctx.bezierCurveTo(X(cx + s * w * 0.5), Y(cy + h * 0.94), X(cx - s * w * 0.65), Y(cy + h * 0.86), X(inX - s * 0.006), Y(cy + 0.02));
+      ctx.fillStyle = ink; ctx.fill(); stroke(0.012, ink);
+      ctx.beginPath(); M_(outX - s * 0.004, cy + h * 0.28); Q(outX + s * 0.025, cy + h * 0.1, outX + s * 0.045, cy + h * 0.08); stroke(0.014, ink);
+      ctx.beginPath(); M_(cx + s * w * 0.78, cy - h * 0.68); Q(cx + s * w * 0.4, cy - h * 1.04, cx - s * w * 0.12, cy - h * 1.03); stroke(0.012, '#7a4a78');
+      ctx.beginPath(); M_(cx - s * w * 0.35, cy + h * 1.23); Q(cx + s * w * 0.15, cy + h * 1.4, cx + s * w * 0.72, cy + h * 1.12); stroke(0.007, '#b9727f');
+    }
+    /* нос */
+    ctx.beginPath(); M_(0.0, -0.475); Q(0.02, -0.495, 0.005, -0.505); stroke(0.011, '#c97b85');
+    /* рот */
+    const my = -0.66;
+    if (st.mouth > 0.08 && st.eyes !== 'wide') {
+      const o = st.mouth;
+      ctx.beginPath(); M_(-0.095, my + 0.012); Q(0, my + 0.045, 0.095, my + 0.012); Q(0.06, my - 0.04 - o * 0.13, 0, my - 0.045 - o * 0.13); Q(-0.06, my - 0.04 - o * 0.13, -0.095, my + 0.012);
+      ctx.fillStyle = '#7a2450'; ctx.fill(); ctx.save(); ctx.clip(); ell(0, my - 0.05 - o * 0.12, 0.07, 0.05, '#ff7f9c'); ctx.restore(); stroke(0.013, ink);
+    } else if (st.eyes === 'wide') {
+      ell(0, my - 0.015, 0.038, 0.05, '#7a2450'); ctx.beginPath(); ctx.ellipse(X(0), Y(my - 0.015), W(0.038), W(0.05), 0, 0, 7); stroke(0.012, ink);
+    } else if (st.eyes === 'sleep') {
+      ctx.beginPath(); M_(-0.04, my); Q(0, my - 0.015, 0.04, my); stroke(0.016, '#8c3a5e');
+    } else {
+      ctx.beginPath(); M_(-0.098, my + 0.016); Q(-0.002, my - 0.062, 0.098, my + 0.016); stroke(0.017, '#8c3a5e');
+      ctx.beginPath(); M_(-0.035, my - 0.075); Q(0, my - 0.088, 0.035, my - 0.075); stroke(0.009, 'rgba(190,90,120,.5)');
+    }
+  }
+
+  /* ── шейдеры ───────────────────────────────────────────────────── */
+  const VS = `
+    attribute vec3 aPos, aNrm; attribute vec2 aUV; attribute float aSway;
+    uniform mat4 uVP, uModel; uniform float uTime, uOutline, uMotion;
+    varying vec3 vObj, vN, vW; varying vec2 vUV;
+    void main(){
+      vec3 p = aPos + aNrm * uOutline;
+      p.x += sin(uTime*1.7 + aPos.y*6.0) * aSway * 0.012 * uMotion;
+      p.z += sin(uTime*1.25 + aPos.y*5.0 + aPos.x*9.0) * aSway * 0.009 * uMotion;
+      vec4 w = uModel * vec4(p,1.0);
+      vObj = aPos; vUV = aUV; vW = w.xyz; vN = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz) * aNrm;
+      gl_Position = uVP * w;
+    }`;
+  const FS = `
+    precision highp float;
+    varying vec3 vObj, vN, vW; varying vec2 vUV;
+    uniform vec3 uColor, uShade, uTrim, uCam, uFront, uHairA, uHairB, uHairC;
+    uniform float uOutline, uTime, uSpark; uniform int uMode; uniform sampler2D uFace;
+    float h21(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+    float starShape(vec2 p, float r){ float a = atan(p.x, p.y); float k = 0.5+0.5*cos(a*5.0); return step(length(p), r*mix(0.48,1.0,k*k)); }
+    void main(){
+      if (uOutline > 0.0) {
+        vec3 line = uMode==1 ? vec3(0.55,0.27,0.40) : vec3(0.13,0.05,0.24);
+        if (uMode==4) line = vec3(0.20,0.07,0.38);
+        gl_FragColor = vec4(line,1.0); return;
+      }
+      vec3 N = normalize(vN); if(!gl_FrontFacing) N = -N;
+      vec3 V = normalize(uCam - vW);
+      vec3 L = normalize(vec3(-0.42, 0.55, 0.72));
+      vec3 base = uColor;
+      if (uMode==7) { float f = 0.85 + 0.15*max(dot(N,V),0.0); gl_FragColor = vec4(base*f*(0.92+0.08*sin(uTime*2.6+vObj.x*18.0+vObj.y*9.0)) + 0.06, 1.0); return; }
+      if (uMode==2) {
+        if (vObj.z > 0.01) {
+          float ax = abs(vObj.x), vw = (vObj.y - 1.035) * 0.285;
+          if (ax < vw) base = vec3(0.97,0.95,1.0);
+          else if (ax < vw + 0.013 && vObj.y > 1.03) base = uTrim;
+          if (ax < 0.0022 && vObj.y > 1.045 && vObj.y < 1.2) base *= 0.82;
+          if (ax < 0.0025 && vObj.y < 1.035 && vObj.y > 0.995) base = uTrim;
+          if (length(vec2(vObj.x, vObj.y-1.018)) < 0.0075) base = vec3(1.0,0.80,0.30);
+          if (starShape(vec2(vObj.x-0.062, vObj.y-1.145), 0.017) > 0.5) base = vec3(1.0,0.80,0.30);
+        }
+        if (vObj.y < 0.955) base = vec3(0.19,0.10,0.36);
+      }
+      if (uMode==3) {
+        if (vUV.y > 0.835 && vUV.y < 0.885) base = vec3(1.0,0.79,0.32);
+        else if (vUV.y > 0.915 && vUV.y < 0.935) base = uTrim;
+        if (!gl_FrontFacing) base = uColor*0.62;
+      }
+      if (uMode==5) { if (vObj.y > 0.335 && vObj.y < 0.35) base = uColor*0.7; if (abs(vObj.y-0.31)<0.004) base = uTrim; }
+      float tw = 0.0;
+      if (uSpark > 0.0 && (uMode==2 || uMode==3)) { float h = h21(floor(vObj*64.0)); tw = step(0.982, h) * (0.5 + 0.5*sin(uTime*3.2 + h*70.0)) * uSpark; }
+      if (uMode==6) { base += vec3(0.05,0.03,0.09) * pow(max(dot(N,V),0.0), 3.0); }
+      if (uMode==8) { if (vUV.y > 0.89) base = uTrim; else if (vUV.y > 0.855 && vUV.y < 0.875) base = vec3(1.0,0.79,0.32); }
+      if (uMode==4) {
+        float y = vObj.y;
+        base = mix(uHairA, uHairB, smoothstep(1.52, 1.26, y));
+        base = mix(base, uHairC, smoothstep(1.24, 0.94, y));
+      }
+      if (uMode==1) N = normalize(mix(N, uFront, 0.62));
+      float lit = smoothstep(-0.03, 0.07, dot(N,L));
+      vec3 col = mix(base*uShade, base, lit);
+      col += base * 0.10 * smoothstep(0.70, 0.78, dot(N,L));
+      float rim = smoothstep(0.62, 0.80, 1.0 - max(dot(N,V),0.0)) * smoothstep(-0.2,0.6, dot(N, normalize(vec3(0.8,0.2,-0.2))));
+      if (uMode!=1) col = mix(col, vec3(0.78,0.60,1.0), rim*0.55);
+      if (uMode==4) {
+        vec3 Hh = normalize(L + V);
+        col += vec3(0.88,0.78,1.0) * pow(max(dot(N,Hh),0.0), 22.0) * 0.38;
+        col += uHairB * pow(max(0.0, sin(vObj.y*13.0 - uTime*1.5 + vObj.x*5.0)), 22.0) * 0.22;
+      }
+      col = mix(col, vec3(1.0,0.93,0.62), tw);
+      if (uMode==4 && vObj.y > 1.44) {
+        float a = atan(vObj.x, vObj.z);
+        float yy = 1.533 + 0.004*sin(a*31.0) + 0.003*sin(a*13.0+1.0);
+        float ring = (1.0 - smoothstep(0.003, 0.011, abs(vObj.y-yy))) * smoothstep(0.25,0.8,dot(N,V));
+        col = mix(col, vec3(0.80,0.66,1.0), ring*0.62);
+      }
+      if (uMode==1 && vObj.z > 0.025) {
+        vec2 t = vec2(vObj.x/${(2 * HA).toFixed(4)} + 0.5, 0.5 - (vObj.y - ${HC[1].toFixed(4)})/${(2 * HB).toFixed(4)});
+        vec4 f = texture2D(uFace, t);
+        col = mix(col, f.rgb, f.a);
+      }
+      gl_FragColor = vec4(col, 1.0);
+    }`;
+
+  const OUTFITS = [
+    { name: 'Фирменный', jacket: [0.23,0.12,0.47], skirt: [0.30,0.16,0.58], trim: [0.76,0.58,1.0], ribbon: [1.0,0.80,0.30], boots: [0.93,0.90,1.0], hair: [[0.30,0.15,0.62],[0.52,0.31,0.86],[0.92,0.58,0.93]] },
+    { name: 'Директорский белый', jacket: [0.93,0.90,0.99], skirt: [0.40,0.22,0.70], trim: [0.55,0.34,0.92], ribbon: [0.45,0.22,0.80], boots: [0.27,0.15,0.52], hair: [[0.32,0.18,0.66],[0.56,0.36,0.90],[0.70,0.80,1.0]] },
+    { name: 'Звёздная ночь', jacket: [0.11,0.07,0.24], skirt: [0.13,0.08,0.28], trim: [1.0,0.78,0.30], ribbon: [1.0,0.43,0.71], boots: [0.17,0.10,0.34], hair: [[0.20,0.08,0.42],[0.45,0.18,0.66],[1.0,0.47,0.74]], spark: 0.8 },
+    { name: 'Галактика', jacket: [0.07,0.17,0.40], skirt: [0.20,0.08,0.46], trim: [0.55,0.95,1.0], ribbon: [0.55,0.95,1.0], boots: [0.12,0.10,0.30], hair: [[0.08,0.30,0.68],[0.46,0.30,0.96],[0.96,0.56,0.96]], spark: 1 }
+  ];
+
+  function create(canvas, opts = {}) {
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
+    if (!gl) return null;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    let prog, U, A, meshes, faceTex, model;
+    const faceCanvas = document.createElement('canvas'); faceCanvas.width = faceCanvas.height = 1024;
+    const fctx = faceCanvas.getContext('2d');
+
+    const state = {
+      outfit: 0, yaw: -0.12, yawV: 0, camera: 'full', camT: 0, mx: 0, my: 0, hx: 0, hy: 0,
+      expr: 'open', exprUntil: 0, talkUntil: 0, waveUntil: 0, blinkAt: 2.2, lastInput: performance.now(),
+      faceKey: '', danceUntil: 0, visible: true, dragging: false, lastDrag: 0, motion: opts.reducedMotion ? 0 : 1
+    };
+
+    function setup() {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      gl.useProgram(prog);
+      U = {}; for (const n of ['uVP','uModel','uTime','uOutline','uMotion','uSpark','uColor','uShade','uTrim','uCam','uFront','uHairA','uHairB','uHairC','uMode','uFace']) U[n] = gl.getUniformLocation(prog, n);
+      A = {}; for (const n of ['aPos','aNrm','aUV','aSway']) { A[n] = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(A[n]); }
+      model = model || buildModel();
+      const buf = (data, T, target = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, new T(data), gl.STATIC_DRAW); return b; };
+      meshes = model.parts.map(p => ({
+        node: p.node, mat: p.mat, n: p.geo.idx.length,
+        pos: buf(p.geo.pos, Float32Array), nrm: buf(p.geo.nrm, Float32Array), uv: buf(p.geo.uv, Float32Array),
+        sway: buf(p.geo.sway, Float32Array), idx: buf(p.geo.idx, Uint16Array, gl.ELEMENT_ARRAY_BUFFER)
+      }));
+      faceTex = gl.createTexture(); state.faceKey = '';
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    }
+    setup();
+
+    function updateFace(now, t) {
+      let eyes = state.expr;
+      if (now > state.exprUntil && eyes !== 'open') eyes = state.expr = 'open';
+      if (eyes === 'open' && now - state.lastInput > 60000) eyes = 'sleep';
+      if (eyes === 'open' && t > state.blinkAt) { eyes = 'closed'; if (t > state.blinkAt + 0.13) state.blinkAt = t + 2 + Math.random() * 3.5; }
+      const talking = now < state.talkUntil;
+      const mouth = talking ? [0.15, 0.75, 0.35, 0.95, 0.05, 0.55][Math.floor(now / 95) % 6] : 0;
+      const gx = Math.round(clamp(state.hx * 1.4, -1, 1) * 4) / 4, gy = Math.round(clamp(state.hy * 1.4, -1, 1) * 4) / 4;
+      const blush = eyes === 'happy' || eyes === 'wink';
+      const key = [eyes, mouth, gx, gy, blush].join('|');
+      if (key === state.faceKey) return;
+      state.faceKey = key;
+      drawFace(fctx, { eyes, mouth, gx, gy, blush });
+      gl.bindTexture(gl.TEXTURE_2D, faceTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, faceCanvas);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+
+    /* позы рук: [плечо x, y, z, локоть x, y, z] */
+    const POSE = {
+      L: { idle: [0.05,0,-0.58, -0.10,0,1.30] },
+      R: { idle: [-0.16,0,0.34, -1.05,0.25,0.72], wave: [-0.12,0,1.45, 0,0,1.40] }
+    };
+    const cur = { L: POSE.L.idle.slice(), R: POSE.R.idle.slice() };
+    let last = performance.now();
+    const t0 = last;
+
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+      const t = (now - t0) / 1000, mo = state.motion;
+      const k = 1 - Math.pow(0.001, dt);
+      state.hx += (state.mx - state.hx) * k; state.hy += (state.my - state.hy) * k;
+      if (!state.dragging) {
+        state.yaw += state.yawV * dt; state.yawV *= Math.pow(0.04, dt);
+        if (now - state.lastDrag > 2500) state.yaw += ((-0.12 + Math.sin(t * 0.35) * 0.14 * mo) - state.yaw) * k * 0.35;
+      }
+      state.camT += ((state.camera === 'portrait' ? 1 : 0) - state.camT) * Math.min(1, k * 1.2);
+      updateFace(now, t);
+
+      const waving = now < state.waveUntil;
+      for (const side of ['L', 'R']) {
+        let target = (side === 'R' && waving) ? POSE.R.wave.slice() : POSE[side].idle.slice();
+        if (now < state.danceUntil) { const sg = side === 'L' ? -1 : 1, ph = Math.sin(now / 240 + (side === 'L' ? 0 : Math.PI)); target = [-0.1, 0, sg * (1.15 + 0.35 * ph), 0, 0, sg * 1.1]; }
+        if (side === 'R' && waving) target[5] += Math.sin(now / 105) * 0.38;
+        else target[3] += Math.sin(t * 1.5 + (side === 'L' ? 0 : 1.6)) * 0.035 * mo;
+        for (let i = 0; i < 6; i++) cur[side][i] += (target[i] - cur[side][i]) * Math.min(1, k * (waving ? 2 : 1));
+      }
+      draw(t);
+    }
+
+    function draw(t) {
+      const mo = state.motion;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cw = canvas.__fixed || Math.max(2, Math.round(canvas.clientWidth * dpr)), ch = canvas.__fixed || Math.max(2, Math.round(canvas.clientHeight * dpr));
+      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+      gl.viewport(0, 0, cw, ch);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      const c = state.camT, fov = 25 * D, asp = cw / ch;
+      const ty = lerp(0.805, 1.425, c), height = lerp(1.83, 0.54, c);
+      let dist = height / 2 / Math.tan(fov / 2);
+      const needW = lerp(0.96, 0.46, c);
+      if (height * asp < needW) dist *= needW / (height * asp);
+      const camY = ty + lerp(0.22, 0.02, c);
+      const pitch = Math.atan2(camY - ty, dist);
+      const view = M.chain(M.rx(pitch), M.t(0, -camY, -dist));
+      const VP = M.mul(M.persp(fov, asp, 0.1, 30), view);
+
+      const dn = performance.now() < state.danceUntil, pn = performance.now();
+      const breathe = Math.sin(t * 1.9) * 0.0028 * mo + (dn ? Math.abs(Math.sin(pn / 240)) * 0.03 * mo : 0);
+      const root = M.ry(state.yaw + (dn ? Math.sin(pn / 480) * 0.55 * mo : 0));
+      const body = M.mul(root, M.t(0, breathe, 0));
+      const headYaw = clamp(state.hx * 0.42 - state.yaw * 0.35, -0.36, 0.36), headPitch = clamp(-state.hy * 0.18, -0.14, 0.16);
+      const tilt = Math.sin(t * 0.6) * 0.03 * mo + (state.expr === 'happy' || state.expr === 'wink' ? 0.09 : 0) + (state.faceKey.startsWith('sleep') ? 0.14 : 0);
+      const head = M.chain(body, M.pivot([0, 1.31, -0.005], headPitch, headYaw, tilt), M.t(0, 1.31, 0), M.s(1.075, 1.075, 1.075), M.t(0, -1.31, 0));
+      const nodes = { body, head, stage: root };
+      for (const s of ['L', 'R']) {
+        const j = model.J[s], p = cur[s];
+        const arm = M.mul(body, M.pivot(j.S, p[0], p[1], p[2]));
+        nodes['arm' + s] = arm;
+        nodes['fore' + s] = M.mul(arm, M.pivot(j.E, p[3], p[4], p[5]));
+      }
+      nodes.orbit = M.chain(M.t(0, 0.17, 0), M.rz(0.10), M.rx(-0.06), M.ry(t * 0.35 * mo));
+      const pa = 0.9 + t * 0.55 * mo;
+      nodes.pet = M.chain(M.t(Math.sin(pa) * 0.34, 1.38 + Math.sin(t * 2.1) * 0.022 * mo, Math.cos(pa) * 0.2), M.ry(Math.sin(t * 1.3) * 0.35), M.rz(Math.sin(t * 1.7) * 0.18));
+
+      nodes.halo = M.chain(body, M.t(0, 1.69 + Math.sin(t * 1.6) * 0.006 * mo, -0.012), M.rx(-0.1), M.ry(t * 0.8 * mo));
+      nodes.dust = M.chain(root, M.t(0, Math.sin(t * 0.9) * 0.025 * mo, 0), M.ry(-t * 0.2 * mo));
+      const o = OUTFITS[state.outfit];
+      gl.useProgram(prog);
+      gl.uniformMatrix4fv(U.uVP, false, VP);
+      gl.uniform3f(U.uCam, 0, camY, dist);
+      gl.uniform1f(U.uTime, t); gl.uniform1f(U.uMotion, mo);
+      gl.uniform3fv(U.uFront, [head[8] / 1.075, head[9] / 1.075, head[10] / 1.075]);
+      gl.uniform3fv(U.uTrim, o.trim); gl.uniform1f(U.uSpark, o.spark || 0);
+      gl.uniform3fv(U.uHairA, o.hair[0]); gl.uniform3fv(U.uHairB, o.hair[1]); gl.uniform3fv(U.uHairC, o.hair[2]);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, faceTex); gl.uniform1i(U.uFace, 0);
+
+      const outlineScale = lerp(1.0, 0.55, c);
+      for (const outline of [false, true]) {
+        for (const m of meshes) {
+          const mat = m.mat;
+          if (outline && !mat.outline) continue;
+          if (c > 0.6 && (m.node === 'stage' || m.node === 'orbit' || m.node === 'halo' || m.node === 'dust')) continue;
+          if (outline) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); }
+          else if (mat.double) gl.disable(gl.CULL_FACE);
+          else { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
+          gl.uniformMatrix4fv(U.uModel, false, nodes[m.node]);
+          gl.uniform1f(U.uOutline, outline ? mat.outline * outlineScale : 0);
+          gl.uniform1i(U.uMode, mat.mode || 0);
+          gl.uniform3fv(U.uColor, mat.slot && o[mat.slot] ? o[mat.slot] : mat.color);
+          gl.uniform3fv(U.uShade, mat.shade || [0.7, 0.65, 0.85]);
+          const bind = (b, loc, size) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); };
+          bind(m.pos, A.aPos, 3); bind(m.nrm, A.aNrm, 3); bind(m.uv, A.aUV, 2); bind(m.sway, A.aSway, 1);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.idx);
+          gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
+        }
+      }
+    }
+
+    let raf = 0, dead = false;
+    const loop = now => {
+      if (dead) return;
+      if (state.visible && !document.hidden) frame(now);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; cancelAnimationFrame(raf); });
+    canvas.addEventListener('webglcontextrestored', () => { setup(); dead = false; raf = requestAnimationFrame(loop); });
+
+    /* мышь/палец: вращение и взгляд */
+    let downX = 0, downY = 0, lastX = 0, moved = 0;
+    canvas.addEventListener('pointerdown', e => { state.dragging = true; downX = lastX = e.clientX; downY = e.clientY; moved = 0; state.yawV = 0; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      if (!state.dragging) return;
+      const dx = e.clientX - lastX; lastX = e.clientX; moved = Math.max(moved, Math.hypot(e.clientX - downX, e.clientY - downY));
+      if (state.camera === 'full') { state.yaw += dx * 0.011; state.yawV = dx * 0.25; }
+      state.lastDrag = performance.now();
+    });
+    const up = () => { state.dragging = false; };
+    canvas.addEventListener('pointerup', () => { if (state.dragging && moved < 6 && opts.onTap) opts.onTap(); up(); });
+    canvas.addEventListener('pointercancel', up);
+    const wake = () => { state.lastInput = performance.now(); };
+    window.addEventListener('pointermove', e => {
+      wake();
+      const r = canvas.getBoundingClientRect();
+      if (!r.width) return;
+      state.mx = clamp((e.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.5), -1, 1);
+      state.my = clamp(-(e.clientY - (r.top + r.height * 0.25)) / (window.innerHeight * 0.5), -1, 1);
+    }, { passive: true });
+    window.addEventListener('keydown', wake); window.addEventListener('pointerdown', wake); window.addEventListener('scroll', wake, { passive: true });
+
+    return {
+      outfits: OUTFITS.map(o => o.name),
+      expression(name, ms = 2200) { state.expr = name; state.exprUntil = performance.now() + ms; state.lastInput = performance.now(); },
+      talk(ms) { state.talkUntil = performance.now() + ms; state.lastInput = performance.now(); },
+      wave(ms = 2400) { state.waveUntil = performance.now() + ms; this.expression('happy', ms); },
+      dance(ms = 4500) { state.danceUntil = performance.now() + ms; this.expression('happy', ms); },
+      setOutfit(i) { state.outfit = ((i % OUTFITS.length) + OUTFITS.length) % OUTFITS.length; return state.outfit; },
+      get outfit() { return state.outfit; },
+      setYaw(y) { state.yaw = y; state.yawV = 0; state.lastDrag = performance.now(); },
+      setCamera(mode) { state.camera = mode; if (mode === 'portrait') { state.yaw = -0.1; state.yawV = 0; } },
+      get camera() { return state.camera; },
+      setVisible(v) { state.visible = v; },
+      /* снимок портрета — для пропуска посетителя и аватарки */
+      snapshot(size = 512) {
+        const keep = { camT: state.camT, yaw: state.yaw, hx: state.hx, hy: state.hy, expr: state.expr, until: state.exprUntil, blink: state.blinkAt };
+        state.camT = 1; state.yaw = -0.08; state.hx = 0; state.hy = 0; state.expr = 'open'; state.blinkAt = 1e9; canvas.__fixed = size;
+        const now = performance.now(), t = (now - t0) / 1000;
+        updateFace(now, t); draw(t);
+        const url = canvas.toDataURL('image/png');
+        canvas.__fixed = 0;
+        Object.assign(state, { camT: keep.camT, yaw: keep.yaw, hx: keep.hx, hy: keep.hy, expr: keep.expr, exprUntil: keep.until, blinkAt: keep.blink });
+        draw(t);
+        return url;
+      }
+    };
+  }
+
+  return { create };
+})();
+</script>
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   PURPLE STAR — сайт, ассистентка и штаб директора
+   ════════════════════════════════════════════════════════════════════ */
+(() => {
+'use strict';
+const C = window.CONFIG;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ps.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('ps.' + k, JSON.stringify(v)); } catch {} }
+};
+const TYPE = { game: 'Игра', app: 'Программа', other: 'Другое' };
+const MAX_PUBLIC = 50 * 1024 * 1024;
+
+const fmtSize = n => !n && n !== 0 ? '' : n < 1024 ? n + ' Б' : n < 1048576 ? (n / 1024).toFixed(1) + ' КБ' : (n / 1048576).toFixed(1) + ' МБ';
+const fmtDate = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }); };
+const hashNum = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const translit = s => {
+  const m = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',і:'i',ї:'yi',є:'ye',ґ:'g' };
+  return String(s).toLowerCase().split('').map(c => m[c] ?? c).join('');
+};
+const slug = s => translit(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50);
+const safeFile = s => { const n = translit(s).replace(/[^a-z0-9._-]+/g, '-').replace(/^[._-]+/, '').slice(-80); return n || 'file'; };
+const webUrl = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
+const sitePath = p => /^files\/[a-z0-9._\/-]+$/i.test(String(p || '')) && !String(p).includes('..') ? String(p) : '';
+
+let toastTimer;
+function toast(text) {
+  const t = $('#toast'); t.textContent = text; t.hidden = false;
+  const host = $$('dialog[open]').pop() || document.body; host.appendChild(t);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3800);
+}
+
+/* ── SHA-256 (для пароля консоли, работает и без https) ─────────── */
+function sha256(text) {
+  const bytes = new TextEncoder().encode(text);
+  const K = [], H = [], isPrime = n => { for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+  const frac = x => ((x - Math.floor(x)) * 4294967296) >>> 0;
+  for (let n = 2; K.length < 64; n++) if (isPrime(n)) { if (H.length < 8) H.push(frac(Math.sqrt(n))); K.push(frac(Math.cbrt(n))); }
+  const len = ((bytes.length + 9 + 63) >> 6) << 6, m = new Uint8Array(len);
+  m.set(bytes); m[bytes.length] = 128;
+  const dv = new DataView(m.buffer); dv.setUint32(len - 4, bytes.length * 8);
+  const r = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < len; o += 64) {
+    const w = new Array(64);
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const s0 = r(w[i-15], 7) ^ r(w[i-15], 18) ^ (w[i-15] >>> 3), s1 = r(w[i-2], 17) ^ r(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (r(e,6) ^ r(e,11) ^ r(e,25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) >>> 0;
+      const t2 = ((r(a,2) ^ r(a,13) ^ r(a,22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) >>> 0; });
+  }
+  return H.map(v => v.toString(16).padStart(8, '0')).join('');
+}
+async function fileHash(blob) {
+  if (!window.crypto?.subtle) return '';
+  const d = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* ── черновики в IndexedDB ──────────────────────────────────────── */
+const DB = (() => {
+  const mem = new Map(); let dbp = null, broken = false;
+  const open = () => dbp || (dbp = new Promise((ok, no) => {
+    const q = indexedDB.open('purple-star', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('kv');
+    q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error);
+  }));
+  const run = async (mode, fn) => {
+    const db = await open();
+    return new Promise((ok, no) => {
+      const tx = db.transaction('kv', mode), req = fn(tx.objectStore('kv'));
+      tx.oncomplete = () => ok(req.result); tx.onerror = tx.onabort = () => no(tx.error);
+    });
+  };
+  return {
+    get broken() { return broken; },
+    async get(k) { if (broken) return mem.get(k); try { return await run('readonly', s => s.get(k)); } catch { broken = true; return mem.get(k); } },
+    async set(k, v) {
+      if (broken) return void mem.set(k, v);
+      try { await run('readwrite', s => s.put(v, k)); }
+      catch (e) { if (e?.name === 'QuotaExceededError') throw new Error('В браузере не хватает места для этого файла.'); broken = true; mem.set(k, v); }
+    },
+    async del(k) { mem.delete(k); if (!broken) try { await run('readwrite', s => s.delete(k)); } catch {} }
+  };
+})();
+
+/* ── данные ─────────────────────────────────────────────────────── */
+let remote = { releases: [], news: [] };
+let drafts = { releases: [], news: [] };
+const covers = new Map(); // blob-ключ → object URL
+const cleanCatalog = c => ({ releases: Array.isArray(c?.releases) ? c.releases.filter(r => r && r.id && r.name && Array.isArray(r.versions) && r.versions.length) : [], news: Array.isArray(c?.news) ? c.news.filter(n => n && n.text) : [] });
+
+async function loadData() {
+  try {
+    const r = await fetch('catalog.json', { cache: 'no-store' });
+    if (r.ok) remote = cleanCatalog(await r.json());
+  } catch {}
+  try { drafts = cleanCatalog(await DB.get('drafts')); } catch {}
+  for (const r of drafts.releases) if (r.coverBlob && !covers.has(r.coverBlob)) {
+    const b = await DB.get(r.coverBlob); if (b) covers.set(r.coverBlob, URL.createObjectURL(b));
+  }
+}
+const allReleases = () => [
+  ...drafts.releases.map(r => ({ ...r, key: 'draft~' + r.id, isDraft: true })),
+  ...remote.releases.map(r => ({ ...r, key: r.id, isDraft: false }))
+].sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
+const allNews = () => [...drafts.news.map(n => ({ ...n, isDraft: true })), ...remote.news].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const findRel = key => allReleases().find(r => r.key === key);
+
+/* эмблема релиза: уникальная звезда из его названия */
+function sigil(rel) {
+  const cover = rel.isDraft ? covers.get(rel.coverBlob) : sitePath(rel.cover);
+  if (cover) return `<img class="sig" src="${esc(cover)}" alt="">`;
+  const h = hashNum(rel.id), n = 4 + h % 5, inner = 12 + (h >>> 4) % 13, hue = [262, 285, 318, 232, 40, 190][(h >>> 9) % 6], rot = (h >>> 13) % 360;
+  let pts = '';
+  for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, r = i % 2 ? inner : 36; pts += `${(50 + Math.sin(a) * r).toFixed(1)},${(50 - Math.cos(a) * r).toFixed(1)} `; }
+  return `<svg class="sig" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="8" fill="hsl(262 62% 22%)"/>
+    <ellipse cx="50" cy="50" rx="44" ry="${12 + (h >>> 17) % 18}" fill="none" stroke="hsl(${hue} 85% 70%)" stroke-width="2" opacity=".55" transform="rotate(${rot} 50 50)"/>
+    <polygon points="${pts}" fill="hsl(${hue} 90% 68%)" transform="rotate(${(h >>> 21) % 90} 50 50)"/><circle cx="50" cy="50" r="7" fill="#fff" opacity=".9"/></svg>`;
+}
+
+/* ── рендер страницы ────────────────────────────────────────────── */
+let filter = 'all', query = '';
+let favs = new Set(store.get('favs', []));
+const latestVer = r => r.versions[r.versions.length - 1];
+const totalSize = v => v.files.reduce((s, f) => s + (f.size || 0), 0);
+const isHtml = f => /\.html?$/i.test(f.name) && !f.url;
+
+function renderList() {
+  const q = query.trim().toLowerCase();
+  const items = allReleases().filter(r =>
+    (filter === 'all' || (filter === 'fav' ? favs.has(r.key) : r.type === filter)) &&
+    (!q || [r.name, r.summary, r.about, r.id].join(' ').toLowerCase().includes(q)));
+  const list = $('#list');
+  if (!items.length) {
+    const nothing = !allReleases().length;
+    list.innerHTML = `<div class="empty"><b>${nothing ? 'Первый запуск ещё впереди' : 'Здесь пока пусто'}</b>${nothing
+      ? 'Игры и программы появятся здесь, как только директор их опубликует.'
+      : filter === 'fav' && !q ? 'Нажмите на звёздочку у релиза, чтобы добавить его в избранное.' : 'Попробуйте другой запрос или фильтр.'}</div>`;
+    return;
+  }
+  list.innerHTML = items.map(r => {
+    const v = latestVer(r), play = v.files.find(isHtml);
+    return `<article class="rel" data-key="${esc(r.key)}">
+      ${sigil(r)}
+      <div>
+        <div class="path">purple-star / ${esc(r.id)}</div>
+        <h3><button data-open>${esc(r.name)}</button></h3>
+        <p>${esc(r.summary)}</p>
+        <div class="meta"><span class="tag ${TYPE[r.type] ? r.type : 'other'}">${TYPE[r.type] || 'Другое'}</span><span>версия ${esc(v.v)}</span>${totalSize(v) ? `<span>${fmtSize(totalSize(v))}</span>` : ''}<span>${fmtDate(r.updated)}</span>${r.isDraft ? '<span class="draft">черновик, виден только вам</span>' : ''}</div>
+      </div>
+      <div class="acts">
+        <button class="btn small fav" data-fav aria-pressed="${favs.has(r.key)}" aria-label="В избранное" title="В избранное">${favs.has(r.key) ? '★' : '☆'}</button>
+        ${play ? '<button class="btn small violet" data-play>Играть</button>' : ''}
+        <button class="btn small gold" data-get>Скачать</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function renderLatest() {
+  const r = allReleases()[0], box = $('#latest');
+  box.hidden = !r;
+  if (!r) return;
+  box.innerHTML = `${sigil(r)}<div><small>Свежий релиз</small><b>${esc(r.name)}</b></div><button class="btn small violet" data-latest="${esc(r.key)}">Открыть</button>`;
+}
+
+function renderNews() {
+  const n = allNews();
+  $('#newsList').innerHTML = n.length
+    ? n.map(x => `<li><time>${fmtDate(x.date)}</time><span>${esc(x.text)}${x.isDraft ? ' <em class="draft">(черновик)</em>' : ''}</span></li>`).join('')
+    : '<li class="none">Приказов пока не было. Корпорация работает в обычном режиме.</li>';
+}
+
+function renderDepts() {
+  const rel = allReleases();
+  const col = (title, items) => `<div class="panel"><h3>${title}</h3><ul>${items.join('') || '<li>пока пусто</li>'}</ul></div>`;
+  const links = t => rel.filter(r => t(r)).slice(0, 5).map(r => `<li><button data-latest="${esc(r.key)}">${esc(r.name)}</button></li>`);
+  $('#depts').innerHTML =
+    col('Отдел игр', links(r => r.type === 'game')) +
+    col('Отдел программ', links(r => r.type !== 'game')) +
+    col('Лаборатория', (C.lab || []).map(p => `<li>${esc(p.name)}<br><small>${esc(p.about)}, скоро</small></li>`));
+}
+
+function renderAll() { renderList(); renderLatest(); renderNews(); renderDepts(); layoutMap(); }
+
+/* ── скачивание, игра, карточка релиза ──────────────────────────── */
+async function fileHref(f) {
+  if (f.url) return webUrl(f.url);
+  if (f.blob) { const b = await DB.get(f.blob); return b ? URL.createObjectURL(b) : ''; }
+  return sitePath(f.path);
+}
+async function download(f) {
+  const href = await fileHref(f);
+  if (!href) return toast('Файл не найден.');
+  const a = document.createElement('a');
+  a.href = href;
+  if (f.url) { a.target = '_blank'; a.rel = 'noopener'; } else a.download = f.name;
+  (document.querySelector('dialog[open]') || document.body).appendChild(a); a.click(); a.remove();
+  if (f.blob) setTimeout(() => URL.revokeObjectURL(href), 30000);
+  mascot?.expression('happy', 2500);
+  say(f.url ? 'Открываю ссылку на файл. Удачи!' : 'Загрузка пошла. Приятного пользования!');
+}
+
+async function play(rel, f) {
+  let html = '';
+  try {
+    if (f.blob) html = await (await DB.get(f.blob)).text();
+    else { const r = await fetch(sitePath(f.path)); if (!r.ok) throw 0; html = await r.text(); }
+  } catch { return toast('Игра ещё не загрузилась на сервер. Попробуйте через минуту.'); }
+  /* временное хранилище: в песочнице обычный localStorage недоступен */
+  const base = f.path ? `<base href="${esc(new URL(sitePath(f.path), location.href).href)}">` : '';
+  const shim = base + `<script>for(const n of ['localStorage','sessionStorage']){try{window[n].length}catch(e){const m=new Map();Object.defineProperty(window,n,{value:{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}}<\/script>`;
+  const at = html.match(/<head[^>]*>/i) || html.match(/<!doctype[^>]*>/i);
+  html = at ? html.slice(0, at.index + at[0].length) + shim + html.slice(at.index + at[0].length) : shim + html;
+  $('#playTitle').textContent = rel.name;
+  const tab = $('#playTab'); tab.hidden = !f.path; if (f.path) tab.href = sitePath(f.path);
+  $('#frame').srcdoc = html;
+  $('#relModal').close();
+  $('#player').showModal();
+  mascot?.setVisible(false);
+  setTimeout(() => $('#frame').focus(), 100);
+}
+
+function openRelease(key) {
+  const r = findRel(key);
+  if (!r) return toast('Такого релиза нет.');
+  const cover = r.isDraft ? covers.get(r.coverBlob) : sitePath(r.cover);
+  const versions = [...r.versions].reverse();
+  $('#relBody').innerHTML = `
+    <div class="mhead">${sigil(r)}<div><div class="path" style="color:var(--muted)">purple-star / ${esc(r.id)}</div><h2>${esc(r.name)}</h2>
+      <span class="tag ${TYPE[r.type] ? r.type : 'other'}">${TYPE[r.type] || 'Другое'}</span>${r.isDraft ? ' <span class="draft">черновик</span>' : ''}</div>
+      <button class="iconbtn" data-close aria-label="Закрыть">✕</button></div>
+    ${cover ? `<img class="cover" src="${esc(cover)}" alt="Обложка">` : ''}
+    <div class="about">${esc(r.about || r.summary || 'Описание не добавлено.')}</div>
+    ${r.isDraft ? '' : '<div class="row"><button class="btn small" data-share>Скопировать ссылку</button></div>'}
+    ${versions.map((v, vi) => `<div class="ver"><h3>Версия ${esc(v.v)}</h3><small style="color:var(--muted)">${fmtDate(v.date)}</small>
+      ${v.notes ? `<div class="about">${esc(v.notes)}</div>` : ''}
+      ${v.files.map((f, fi) => `<div class="file"><div><b>${esc(f.name)}</b> ${f.size ? fmtSize(f.size) : ''}${f.sha256 ? `<code title="Контрольная сумма SHA-256">SHA-256: ${esc(f.sha256)}</code>` : ''}</div>
+        ${isHtml(f) ? `<button class="btn small violet" data-vplay="${vi}.${fi}">Играть</button>` : ''}
+        <button class="btn small gold" data-vget="${vi}.${fi}">${f.url ? 'Открыть ссылку' : 'Скачать'}</button></div>`).join('')}
+    </div>`).join('')}`;
+  const body = $('#relBody');
+  body.onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    const pick = s => { const [a, b] = s.split('.').map(Number); return versions[a].files[b]; };
+    if (t.hasAttribute('data-close')) $('#relModal').close();
+    else if (t.hasAttribute('data-share')) {
+      const url = location.href.split('#')[0] + '#/r/' + encodeURIComponent(r.id);
+      navigator.clipboard?.writeText(url).then(() => toast('Ссылка скопирована.'), () => prompt('Скопируйте ссылку:', url)) ?? prompt('Скопируйте ссылку:', url);
+    }
+    else if (t.dataset.vget) download(pick(t.dataset.vget));
+    else if (t.dataset.vplay) play(r, pick(t.dataset.vplay));
+  };
+  if (!$('#relModal').open) $('#relModal').showModal();
+}
+
+$('#list').addEventListener('click', e => {
+  const row = e.target.closest('.rel'); if (!row) return;
+  const r = findRel(row.dataset.key); if (!r) return;
+  const t = e.target.closest('button'); if (!t) return;
+  const v = latestVer(r);
+  if (t.hasAttribute('data-open')) openRelease(r.key);
+  else if (t.hasAttribute('data-fav')) {
+    favs.has(r.key) ? favs.delete(r.key) : favs.add(r.key);
+    store.set('favs', [...favs]); renderList();
+    $(`.rel[data-key="${CSS.escape(r.key)}"] [data-fav]`)?.focus();
+  }
+  else if (t.hasAttribute('data-get')) v.files.length === 1 ? download(v.files[0]) : openRelease(r.key);
+  else if (t.hasAttribute('data-play')) play(r, v.files.find(isHtml));
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-latest]'); if (b) openRelease(b.dataset.latest); });
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f; $$('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderList();
+});
+$('#q').addEventListener('input', e => { query = e.target.value; renderList(); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') $('#releases').scrollIntoView(); });
+$('#relModal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$('#relModal').addEventListener('close', () => { if (location.hash.startsWith('#/r/')) history.replaceState(null, '', location.pathname + location.search); });
+$('#playClose').onclick = () => $('#player').close();
+$('#player').addEventListener('close', () => { $('#frame').srcdoc = ''; mascot?.setVisible(true); });
+$('#playFull').onclick = () => $('#frame').requestFullscreen?.().catch(() => toast('Браузер не разрешил полный экран.'));
+
+/* ── ассистентка ────────────────────────────────────────────────── */
+const NAME = C.assistantName || 'Астра';
+$$('[data-assistant]').forEach(e => e.textContent = NAME);
+$$('[data-ceo]').forEach(e => e.textContent = C.ceoName);
+
+let mascot = null;
+const canvas = $('#mascot');
+try { mascot = Mascot.create(canvas, { reducedMotion: calm, onTap: () => tapMascot() }); } catch (e) { console.error(e); }
+if (!mascot) $('#stageSlot').innerHTML = '<p style="position:absolute;top:40%;width:100%;text-align:center;color:var(--muted)">Этот браузер не показывает 3D-графику.<br>Остальной сайт работает как обычно.</p>';
+
+let voiceOn = false, bubbleTimer, typeTimer, docked = false;
+function speak(text) {
+  if (!voiceOn || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ru-RU'; u.pitch = 1.35; u.rate = 1.05;
+  const v = speechSynthesis.getVoices().find(v => v.lang.startsWith('ru')); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function say(text, ms) {
+  const box = $('#bubble'), mini = $('#dockSay');
+  clearTimeout(bubbleTimer); clearInterval(typeTimer);
+  box.classList.remove('off');
+  mini.hidden = !docked; mini.textContent = text;
+  let i = calm ? text.length : 0;
+  box.textContent = text.slice(0, i);
+  if (!calm) typeTimer = setInterval(() => { i += 2; box.textContent = text.slice(0, i); if (i >= text.length) clearInterval(typeTimer); }, 40);
+  mascot?.talk(Math.min(4000, text.length * 45));
+  speak(text);
+  bubbleTimer = setTimeout(() => { box.classList.add('off'); mini.hidden = true; }, ms || Math.max(4200, text.length * 85));
+}
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+function tapMascot() {
+  if (docked) return openChat();
+  const mood = rnd(['wink', 'happy', 'wide']);
+  mascot.expression(mood, 2400);
+  say(rnd(mood === 'wide'
+    ? ['Ой! Вы меня застали за отчётом.', 'Да? Я вся внимание.']
+    : ['Рада видеть вас в Purple star!', 'Потяните меня мышкой, и я повернусь.', 'Директор поручил мне встречать гостей.', 'Заходите в релизы, там всё самое интересное.']));
+}
+
+/* угловое окошко, когда сцена уехала из виду */
+function setDock(on) {
+  if (!mascot || docked === on) return;
+  docked = on;
+  (on ? $('#dockSlot') : $('#stageSlot')).appendChild(canvas);
+  mascot.setCamera(on ? 'portrait' : 'full');
+  $('[data-act="zoom"]').textContent = 'Крупный план';
+  $('#dock').hidden = !on || !$('#chat').hidden;
+  if (!on) $('#dockSay').hidden = true;
+}
+if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => setDock(e.intersectionRatio < 0.12 && e.boundingClientRect.top < 0), { threshold: [0, 0.12, 0.3] }).observe($('#stage'));
+
+/* чат */
+const chatLog = $('#log');
+function addMsg(text, me) {
+  const d = document.createElement('div'); d.className = 'msg' + (me ? ' me' : ''); d.textContent = text;
+  chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight;
+}
+function openChat() {
+  $('#chat').hidden = false; $('#dock').hidden = true;
+  if (!chatLog.children.length) addMsg(`Здравствуйте! Я ${NAME}, правая рука директора. Могу найти релиз, рассказать о корпорации, помахать или сделать что-то простое: пароль, заметку, таймер. Спросите «что ты умеешь?».`);
+  $('#chatInput').focus({ preventScroll: true });
+}
+function closeChat() { $('#chat').hidden = true; $('#dock').hidden = !docked; }
+const go = id => { $('#' + id).scrollIntoView(); };
+
+function answer(text) {
+  const t = text.toLowerCase().replace(/ё/g, 'е');
+  const rel = allReleases();
+  const names = list => list.slice(0, 6).map(r => '• ' + r.name + ' (' + latestVer(r).v + ')').join('\n');
+  const named = rel.find(r => r.name.length > 2 && t.includes(r.name.toLowerCase().replace(/ё/g, 'е')));
+  if (named) { openRelease(named.key); return `Открываю «${named.name}».`; }
+  if (/привет|здравств|хай|добр(ый|ое)|hello|hi\b/.test(t)) { mascot?.wave(); return rnd(['Привет! Чем помочь?', 'Здравствуйте! Рада вас видеть.']); }
+  if (/кто ты|как тебя|твое имя/.test(t)) return `Я ${NAME}: ассистентка Purple star и правая рука директора.`;
+  if (/директор|кто (тут )?главн|создател|автор/.test(t)) return `Во главе корпорации: ${C.ceoName}. Я отвечаю за то, чтобы всё работало.`;
+  if (/purple|корпорац|что (это )?за сайт|о сайте/.test(t)) { go('corp'); return 'Purple star: независимая корпорация игр и программ. Показываю, как мы устроены.'; }
+  if (/игр|поиграть/.test(t)) { const g = rel.filter(r => r.type === 'game'); go('releases'); return g.length ? 'Вот наши игры:\n' + names(g) : 'Игры ещё в разработке. Загляните в лабораторию.'; }
+  if (/программ|софт|приложен/.test(t)) { const g = rel.filter(r => r.type === 'app'); go('releases'); return g.length ? 'Наши программы:\n' + names(g) : 'Программ пока не выпускали, но это временно.'; }
+  if (/щит|защит|безопасн|кибер|атак/.test(t)) { mascot?.expression('wink', 2000); const L = Shield.log(); return `Щит включён. Тревог за всё время: ${Shield.count()}.` + (L.length ? '\nПоследние:\n' + L.slice(0, 3).map(x => `• ${x.t}: ${x.k} (${x.w})`).join('\n') : '\nПока тихо.') + '\nЯ охраняю саму страницу. Настоящий замок стоит на сервере входа, и это тоже я вам скажу открыто.'; }
+  if (/танц|спляш|потанцу/.test(t)) { if (!mascot) return '3D сейчас недоступно.'; mascot.dance(); return 'Включаю музыку в голове!'; }
+  if (/обновлен|что нового|нововвед/.test(t)) { go('updates'); return 'Вот список обновления 2.0.'; }
+  if (/случайн|посовет|что скачать|удиви/.test(t)) { if (!rel.length) return 'Пока нечего советовать: первый релиз ещё впереди.'; const r = rnd(rel); openRelease(r.key); return `Советую «${r.name}».`; }
+  if (/релиз|что есть|список|нового|скачать/.test(t)) { go('releases'); return rel.length ? 'Свежее:\n' + names(rel) : 'Релизов пока нет. Как только директор опубликует, они появятся здесь.'; }
+  if (/скоро|лаборатор|план/.test(t)) return (C.lab || []).length ? 'В лаборатории:\n' + C.lab.map(p => '• ' + p.name + ' (' + p.about + ')').join('\n') : 'Планы засекречены.';
+  if (/приказ|новост/.test(t)) { go('orders'); const n = allNews()[0]; return n ? 'Последний приказ: ' + n.text : 'Новых приказов нет.'; }
+  if (/пропуск|бейдж/.test(t)) { go('pass'); return 'Впишите имя, и я выдам вам пропуск.'; }
+  if (/помаши|маши|поздоров/.test(t)) { mascot?.wave(); return 'Машу!'; }
+  if (/наряд|одежд|переоден|костюм/.test(t)) { if (!mascot) return '3D сейчас недоступно.'; const i = mascot.setOutfit(mascot.outfit + 1); return `Как вам образ «${mascot.outfits[i]}»?`; }
+  if (/подмигн/.test(t)) { mascot?.expression('wink', 3000); return 'Только между нами.'; }
+  if (/мил|красив|класс|крут|умниц/.test(t)) { mascot?.expression('happy', 3500); return 'Спасибо! Передам директору, что дизайн удался.'; }
+  if (/шутк|анекдот|пошути/.test(t)) { mascot?.expression('wink', 2500); return rnd(['Почему программист не загорает? Боится, что появится баг от солнца.', 'Я не сплю на работе. Я компилируюсь.', 'Директор сказал: «Без багов». Мы назвали их фишками.']); }
+  if (/консол|пароль|секрет|админ/.test(t)) { mascot?.expression('wink', 3000); return 'Это служебная информация. Её знает только директор.'; }
+  if (/тему|тема|светл|темн/.test(t)) { toggleTheme(); return 'Переключила освещение в офисе.'; }
+  if (/спасибо/.test(t)) return 'Всегда рада помочь!';
+  if (/пока(?![а-я])|до свидан/.test(t)) { mascot?.wave(); return 'До встречи в Purple star!'; }
+  return 'Такого поручения я не знаю. Спросите про игры, программы, приказы, пропуск или попросите сменить наряд.';
+}
+function ask(text) {
+  addMsg(text, true);
+  if (Shield.scan(text, 'чат')) return;
+  setTimeout(() => { const a = forge(text) ?? answer(text); addMsg(a); say(a.split('\n')[0]); }, 250);
+}
+$('#chatForm').addEventListener('submit', e => { e.preventDefault(); const i = $('#chatInput'), v = i.value.trim(); if (v) { i.value = ''; ask(v); } });
+$('#chips').innerHTML = ['Что есть нового?', 'Покажи игры', 'Посоветуй', 'Смени наряд', 'Что ты умеешь?', 'Пошути'].map(t => `<button type="button">${t}</button>`).join('');
+$('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+$('#voiceBtn').onclick = e => {
+  if (!window.speechSynthesis) return toast('Этот браузер не умеет говорить.');
+  voiceOn = !voiceOn; e.currentTarget.setAttribute('aria-pressed', voiceOn); e.currentTarget.style.background = voiceOn ? 'var(--violet)' : '';
+  if (voiceOn) say('Голос включён.'); else speechSynthesis.cancel();
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'chat') openChat();
+  else if (act === 'chatClose') closeChat();
+  else if (!mascot) toast('3D сейчас недоступно.');
+  else if (act === 'wave') { mascot.wave(); say(rnd(['Привет-привет!', 'Эй, я здесь!'])); }
+  else if (act === 'dance') { mascot.dance(); say(rnd(['Танцуем!', 'Только директору не говорите.'])); }
+  else if (act === 'showoff') { scrollTo({ top: 0, behavior: 'smooth' }); const i = mascot.setOutfit(mascot.outfits.length - 1); store.set('outfit', i); mascot.dance(5500); say('Образ «Галактика». Как вам?'); }
+  else if (act === 'outfit') { const i = mascot.setOutfit(mascot.outfit + 1); store.set('outfit', i); mascot.expression('wink', 1800); say(`Образ «${mascot.outfits[i]}».`); }
+  else if (act === 'zoom') { const p = mascot.camera !== 'portrait'; mascot.setCamera(p ? 'portrait' : 'full'); a.textContent = p ? 'В полный рост' : 'Крупный план'; }
+});
+if (mascot) mascot.setOutfit(store.get('outfit', 0));
+
+/* комета прокрутки */
+const prog = $('#prog');
+const onProg = () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY / m) : 0})`; };
+addEventListener('scroll', onProg, { passive: true }); onProg();
+
+/* портрет для оргструктуры, чата и пропуска */
+let portrait = null;
+function makePortrait() {
+  if (!mascot) { $('#orgFace').hidden = $('#chatFace').hidden = true; drawPass(); return; }
+  const url = mascot.snapshot(512);
+  $('#orgFace').src = $('#chatFace').src = url;
+  const img = new Image(); img.onload = () => { portrait = img; drawPass(); }; img.src = url;
+}
+
+/* ── пропуск посетителя ─────────────────────────────────────────── */
+function star4(g, x, y, r) { g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x + r * .14, y - r * .14, x + r, y); g.quadraticCurveTo(x + r * .14, y + r * .14, x, y + r); g.quadraticCurveTo(x - r * .14, y + r * .14, x - r, y); g.quadraticCurveTo(x - r * .14, y - r * .14, x, y - r); g.fill(); }
+function drawPass() {
+  const g = $('#passCanvas').getContext('2d');
+  const name = $('#passName').value.trim() || 'Гость', dept = $('#passDept').value;
+  const grad = g.createLinearGradient(0, 0, 1000, 600); grad.addColorStop(0, '#2b1268'); grad.addColorStop(1, '#5a2bc0');
+  g.fillStyle = grad; g.fillRect(0, 0, 1000, 600);
+  g.fillStyle = 'rgba(255,255,255,.07)'; star4(g, 840, 150, 330);
+  g.fillStyle = '#ffd25a'; g.fillRect(0, 0, 1000, 16); star4(g, 76, 90, 34);
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.fillStyle = '#fff'; g.font = '700 42px Unbounded, Trebuchet MS, sans-serif'; g.fillText('Purple star', 128, 105);
+  g.fillStyle = '#d8c6ff'; g.font = '400 26px Onest, system-ui, sans-serif'; g.fillText('Пропуск посетителя', 50, 180);
+  g.fillStyle = '#fff'; let size = 56;
+  do { g.font = `700 ${size}px Unbounded, Trebuchet MS, sans-serif`; size -= 2; } while (g.measureText(name).width > 540 && size > 20);
+  g.fillText(name, 50, 288);
+  g.fillStyle = '#ffd25a'; g.font = '600 30px Onest, system-ui, sans-serif'; g.fillText(dept, 50, 340);
+  const num = 'PS-' + String(hashNum(name + dept) % 1000000).padStart(6, '0');
+  g.fillStyle = '#d8c6ff'; g.font = '400 22px Onest, system-ui, sans-serif';
+  g.fillText('Номер ' + num, 50, 470); g.fillText('Выдан ' + fmtDate(Date.now()), 50, 506); g.fillText('Оформила: ' + NAME, 50, 542);
+  g.save(); g.beginPath(); g.moveTo(670, 150); g.lineTo(950, 150); g.lineTo(950, 520); g.lineTo(910, 560); g.lineTo(630, 560); g.lineTo(630, 190); g.closePath();
+  g.fillStyle = '#1c0c47'; g.fill(); g.clip();
+  if (portrait) g.drawImage(portrait, 560, 150, 460, 460); else { g.fillStyle = '#ffd25a'; star4(g, 790, 355, 110); }
+  g.restore();
+  g.strokeStyle = '#c7aeff'; g.lineWidth = 4; g.beginPath(); g.moveTo(670, 150); g.lineTo(950, 150); g.lineTo(950, 520); g.lineTo(910, 560); g.lineTo(630, 560); g.lineTo(630, 190); g.closePath(); g.stroke();
+}
+$('#passName').addEventListener('input', drawPass);
+$('#passDept').addEventListener('change', drawPass);
+$('#passForm').addEventListener('submit', e => {
+  e.preventDefault(); drawPass();
+  $('#passCanvas').toBlob(b => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'purple-star-pass.png'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+    mascot?.expression('happy'); say('Пропуск оформлен. Добро пожаловать!');
+  });
+});
+
+/* ── созвездие ──────────────────────────────────────────────────── */
+const map = $('#map'); let nodes = [], hover = null;
+function layoutMap() {
+  const w = map.clientWidth, h = map.clientHeight;
+  const items = [...allReleases()].reverse().map(r => ({ key: r.key, id: r.id, name: r.name, type: r.type }))
+    .concat((C.lab || []).map(p => ({ id: p.name, name: p.name + ' (скоро)', lab: true })));
+  const n = items.length;
+  nodes = items.map((it, i) => {
+    const s = hashNum(it.id);
+    const x = w * (0.09 + 0.82 * (n === 1 ? 0.5 : i / (n - 1))) + ((s % 21) - 10);
+    const y = h * (0.5 + 0.31 * Math.sin(i * 2.15 + 0.6)) + (((s >>> 8) % 31) - 15);
+    return { ...it, x, y };
+  });
+}
+function drawMap(t) {
+  const dpr = Math.min(2, devicePixelRatio || 1), w = map.clientWidth, h = map.clientHeight;
+  if (map.width !== Math.round(w * dpr)) { map.width = Math.round(w * dpr); map.height = Math.round(h * dpr); layoutMap(); }
+  const g = map.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const day = document.documentElement.dataset.theme === 'day';
+  g.fillStyle = day ? 'rgba(90,50,180,.25)' : 'rgba(220,205,255,.28)';
+  for (let i = 0; i < 110; i++) { const s = hashNum('bg' + i); g.fillRect(s % Math.max(1, w), (s >>> 11) % Math.max(1, h), 1 + (s & 1), 1 + (s & 1)); }
+  g.lineWidth = 1.5;
+  for (let i = 1; i < nodes.length; i++) {
+    const a = nodes[i - 1], b = nodes[i];
+    g.strokeStyle = day ? 'rgba(90,50,180,.45)' : 'rgba(170,135,255,.5)'; g.setLineDash(b.lab ? [3, 7] : []);
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  }
+  g.setLineDash([]);
+  for (const nd of nodes) {
+    const on = hover === nd, tw = calm ? 0 : Math.sin(t / 600 + nd.x) * 1.4, r = (nd.lab ? 11 : 16) + tw + (on ? 5 : 0);
+    const col = nd.lab ? (day ? '#6a35e0' : '#a58be8') : nd.type === 'game' ? '#ff72b6' : nd.type === 'app' ? (day ? '#0b94ab' : '#8cf2ff') : '#e9a50f';
+    g.fillStyle = col; g.strokeStyle = col;
+    if (nd.lab) { g.beginPath(); g.arc(nd.x, nd.y, r * .55, 0, 7); g.stroke(); }
+    else { g.shadowColor = col; g.shadowBlur = 18; star4(g, nd.x, nd.y, r); g.shadowBlur = 0; }
+    if (w > 560) { g.fillStyle = day ? '#24104f' : '#e9e0ff'; g.font = '13px Onest, system-ui, sans-serif'; g.textAlign = 'center'; const nm = nd.name.length > 40 ? nd.name.slice(0, 39) + '…' : nd.name; const half = g.measureText(nm).width / 2; g.fillText(nm, Math.max(half + 6, Math.min(w - half - 6, nd.x)), nd.y + 34); }
+  }
+}
+const nodeAt = e => { const r = map.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return nodes.find(n => Math.hypot(n.x - x, n.y - y) < 26) || null; };
+map.addEventListener('pointermove', e => {
+  hover = nodeAt(e); map.style.cursor = hover && !hover.lab ? 'pointer' : 'default';
+  const tip = $('#tip'); tip.hidden = !hover || map.clientWidth > 560;
+  if (hover) { tip.textContent = hover.name; tip.style.left = Math.max(80, Math.min(map.clientWidth - 80, hover.x)) + 'px'; tip.style.top = hover.y + 'px'; }
+});
+map.addEventListener('pointerleave', () => { hover = null; $('#tip').hidden = true; });
+map.addEventListener('click', e => {
+  const n = nodeAt(e); if (!n) return;
+  if (n.lab) say('Этот проект ещё в лаборатории.'); else openRelease(n.key);
+});
+
+/* ── звёздное небо и падающие звёзды ────────────────────────────── */
+const sky = $('#sky'); let meteor = null, nextMeteor = 7000, wishes = store.get('wishes', 0), bursts = [];
+function drawSky(t) {
+  const w = innerWidth, h = innerHeight;
+  if (sky.width !== w || sky.height !== h) { sky.width = w; sky.height = h; }
+  const g = sky.getContext('2d'); g.clearRect(0, 0, w, h);
+  const day = document.documentElement.dataset.theme === 'day';
+  for (let i = 0; i < Math.min(150, w / 8); i++) {
+    const s = hashNum('s' + i), depth = 1 + (s % 3);
+    const x = s % w, y = (((s >>> 10) % h) - (calm ? 0 : scrollY * depth * 0.04)) % h;
+    g.globalAlpha = 0.25 + (calm ? 0.2 : 0.3 * (0.5 + 0.5 * Math.sin(t / 900 + i)));
+    g.fillStyle = day ? '#7c52e0' : (i % 11 === 0 ? '#ffd25a' : '#e6dbff');
+    const yy = y < 0 ? y + h : y;
+    if (i % 17 === 0) star4(g, x, yy, 5 + depth); else g.fillRect(x, yy, depth * 0.7, depth * 0.7);
+  }
+  g.globalAlpha = 1;
+  for (let i = bursts.length - 1; i >= 0; i--) {
+    const b = bursts[i], k = (t - b.born) / 700;
+    if (k > 1) { bursts.splice(i, 1); continue; }
+    g.globalAlpha = 1 - k; g.fillStyle = day ? '#6a35e0' : '#ffd25a';
+    for (let j = 0; j < 7; j++) { const a = j / 7 * 6.283 + b.r, d = 10 + k * 46; star4(g, b.x + Math.cos(a) * d, b.y + Math.sin(a) * d, 5 * (1 - k) + 1.5); }
+  }
+  g.globalAlpha = 1;
+  if (!calm && !meteor && t > nextMeteor) meteor = { x: w * (0.3 + Math.random() * 0.7), y: Math.random() * h * 0.3, born: t };
+  if (meteor) {
+    const k = (t - meteor.born) / 2600, x = meteor.x - k * w * 0.45, y = meteor.y + k * h * 0.4;
+    meteor.cx = x; meteor.cy = y;
+    const gr = g.createLinearGradient(x, y, x + 110, y - 80); gr.addColorStop(0, day ? '#6a35e0' : '#fff2c2'); gr.addColorStop(1, 'rgba(255,210,90,0)');
+    g.strokeStyle = gr; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 110, y - 80); g.stroke();
+    g.fillStyle = day ? '#6a35e0' : '#ffd25a'; star4(g, x, y, 11);
+    if (k > 1) { meteor = null; nextMeteor = t + 12000 + Math.random() * 14000; }
+  }
+}
+document.addEventListener('pointerdown', e => {
+  if (!calm) bursts.push({ x: e.clientX, y: e.clientY, born: performance.now(), r: Math.random() * 6 });
+  if (meteor && Math.hypot(e.clientX - meteor.cx, e.clientY - meteor.cy) < 46) {
+    meteor = null; nextMeteor = performance.now() + 15000; wishes++; store.set('wishes', wishes);
+    mascot?.expression('happy', 2500); toast(`Звезда поймана, загадывайте желание. Всего поймано: ${wishes}`);
+  }
+});
+
+let lastPaint = 0, mapSeen = false;
+if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { mapSeen = e.isIntersecting; }).observe(map); else mapSeen = true;
+function paint(t) {
+  if (!document.hidden && t - lastPaint > 33 && !$('#player').open && !$('#hq').open) { lastPaint = t; drawSky(t); if (mapSeen) drawMap(t); }
+  requestAnimationFrame(paint);
+}
+
+/* ── тема и горячие клавиши ─────────────────────────────────────── */
+function setTheme(t) { document.documentElement.dataset.theme = t; store.set('theme', t); }
+function toggleTheme() { setTheme(document.documentElement.dataset.theme === 'day' ? 'night' : 'day'); }
+setTheme(store.get('theme', 'night'));
+$('#themeBtn').onclick = toggleTheme;
+
+/* ── щит Астры ──────────────────────────────────────────────────── */
+const Shield = (() => {
+  const LINES = {
+    XSS: ['Я вижу код в поле для текста. Ты пытаешься вставить скрипт на страницу? У тебя ничего не выйдет.', 'Тег-скрипт? Я знаю, что ты пытаешься сделать. Дальше поля он не пройдёт.'],
+    SQL: ['SQL-инъекция? Серьёзно? Здесь нет базы, в которую её можно впрыснуть. Но попытку я записала.', 'Я знаю, что ты пытаешься взломать базу. Забавно: у этой страницы её нет.'],
+    PATH: ['Хочешь выйти за пределы папки? Дальше этой страницы для тебя ничего нет.', 'Обход каталогов, мило. Файлов вне страницы здесь нет, а попытку я запомнила.'],
+    CMD: ['Командная строка? Это сайт, а не терминал. Я вижу, что ты пытаешься сделать, и нет.', 'Команды в чате? Я не оболочка. Я Астра, и я за тобой слежу.'],
+    HACK: ['Я знаю, что ты пытаешься взломать сайт. Ничего не выйдет: я здесь на страже.', 'Взлом? Скажу открыто: я вижу твою попытку и не собираюсь её пропускать.'],
+    HONEY: ['Ты заполнил поле, которого человек не видит. Бот? Я знаю, что это не ты печатал.'],
+    BOT: ['За клавиатурой не человек: браузер управляется программой. Я это вижу, формы входа для тебя закрыты.'],
+    CODE: ['Кто-то подсунул на страницу чужой код. Я его убрала. Если это твоё расширение, мы с ним ещё поговорим.'],
+    BRUTE: ['Пять ошибок подряд. Если ты просто забыл пароль, нажми «Забыли пароль?». Если подбираешь чужой, я вижу и подожду минуту.']
+  };
+  const RULES = [
+    ['XSS', /<\s*\/?\s*(script|iframe|object|embed|svg|img|style|link|meta)\b|\bon[a-z]{3,12}\s*=|javascript\s*:|data\s*:\s*text\/html|document\.cookie|\beval\s*\(/i],
+    ['SQL', /'\s*(or|and)\s*'?\w+'?\s*=\s*'?\w+|\bunion\s+(all\s+)?select\b|;\s*drop\s+(table|database)|'\s*;\s*--|\bxp_cmdshell\b|\bsleep\s*\(\d+\)/i],
+    ['PATH', /\.\.[\/\\]\.\.[\/\\]|\/etc\/(passwd|shadow)|%2e%2e%2f|[a-z]:\\windows\\/i],
+    ['CMD', /\$\{jndi:|\$\([^)]+\)|\b(wget|curl)\s+https?:|\|\s*(sh|bash)\b|;\s*(rm|cat|nc)\s+-?\w|\bnc\s+-e\b|powershell\s+-/i],
+    ['HACK', /взломай|взломаю|взломать|хакни|хакнуть|ддос(ить|ю)|ddos/i]
+  ];
+  const INJ = /XSS|SQL|PATH|CMD|HACK/;
+  let strikes = store.get('strikes', 0), lockUntil = 0;
+  const logs = store.get('shield', []);
+  const S = {
+    bot: !!navigator.webdriver,
+    count: () => strikes, log: () => logs, left: () => lockUntil - Date.now(),
+    trip(kind, where) {
+      strikes++; store.set('strikes', strikes);
+      logs.unshift({ k: kind, w: where, t: new Date().toLocaleString('ru') }); store.set('shield', logs.slice(0, 20));
+      if (strikes >= 4 && INJ.test(kind)) lockUntil = Date.now() + 120000;
+      let line = rnd(LINES[kind]); if (strikes > 3 && INJ.test(kind)) line += ` Это уже ${strikes}-я тревога, я веду счёт. Вход закрыт на пару минут.`;
+      if (!$('#chat').hidden) addMsg(line);
+      mascot?.expression('wide', 2600); say(line, 7000);
+    },
+    scan(v, where) { const r = RULES.find(([, re]) => re.test(v || '')); if (!r) return false; S.trip(r[0], where); return true; }
+  };
+  const OK = /^(https?:)?\/\/([\w-]+\.)*(google\.com|gstatic\.com|googleapis\.com)(\/|$)/;
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType !== 1 || !/^(SCRIPT|IFRAME|OBJECT|EMBED)$/.test(n.tagName) || n.dataset.trusted || n.closest('#player,#hq,#relModal,#authModal,#credential_picker_container')) return;
+    const src = n.src || n.data || ''; if (src && OK.test(src)) return;
+    n.remove(); S.trip('CODE', src ? new URL(src, location.href).host || 'расширение' : 'встроенный скрипт');
+  }))).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('change', e => { const el = e.target; if (el.matches?.('input[type=text],input[type=search],input[type=url],textarea') && !el.closest('#hq') && el.id !== 'hp' && S.scan(el.value, el.id || 'поле')) el.value = ''; }, true);
+  try { if (S.scan(decodeURIComponent(location.search + location.hash), 'адрес')) history.replaceState(null, '', location.pathname); } catch {}
+  if (S.bot) setTimeout(() => S.trip('BOT', 'браузер'), 4000);
+  console.log('%cСтоп!', 'font:700 40px Unbounded,sans-serif;color:#ffd25a;background:#421d9c;padding:4px 14px');
+  console.log('%cЭто Астра. Если кто-то просит вставить сюда код, это ловушка: так угоняют аккаунты. Если ты просто смотришь, как я устроена, привет.', 'font:15px sans-serif;color:#8b55ff');
+  return S;
+})();
+
+/* ── вход и регистрация (Firebase Authentication, REST) ─────────── */
+const AC = C.auth || {}, am = { mode: 'in', fails: 0, lockUntil: 0, resetAt: 0 };
+let me = store.get('user', null);
+const authReady = () => !!AC.apiKey, pageUrl = () => location.href.split('#')[0].split('?')[0];
+const amsg = t => { $('#authMsg').textContent = t; };
+const NOAUTH = 'Вход ещё не подключён: директору нужно вписать apiKey в CONFIG.auth. Пока доступен гостевой режим.';
+const FB = (path, body) => fetch(`https://identitytoolkit.googleapis.com/v1/${path}?key=${AC.apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || 'ERROR'); return j; });
+const AUTH_ERR = { EMAIL_EXISTS: 'Эта почта уже зарегистрирована. Попробуйте войти.', INVALID_LOGIN_CREDENTIALS: 'Неверная почта или пароль.', INVALID_PASSWORD: 'Неверная почта или пароль.', EMAIL_NOT_FOUND: 'Неверная почта или пароль.', WEAK_PASSWORD: 'Пароль слишком простой: нужно минимум 6 символов.', INVALID_EMAIL: 'Проверьте адрес почты.', TOO_MANY_ATTEMPTS_TRY_LATER: 'Слишком много попыток. Подождите немного.', OPERATION_NOT_ALLOWED: 'Этот способ входа не включён в Firebase.', INVALID_OOB_CODE: 'Ссылка недействительна. Запросите новую.', EXPIRED_OOB_CODE: 'Ссылка устарела. Запросите новую.', USER_DISABLED: 'Аккаунт отключён.' };
+const authErr = e => { const m = String(e.message || e); if (/fetch|Network/i.test(m)) return 'Нет связи с сервером входа.'; const k = Object.keys(AUTH_ERR).find(k => m.startsWith(k)); return k ? AUTH_ERR[k] : 'Не получилось: ' + m; };
+function setUser(u) { me = u; store.set('user', u); $('#authBtn').textContent = u ? u.name.slice(0, 14) : 'Войти'; }
+function finish(u, how, note) {
+  setUser({ id: u.localId, email: u.email || '', name: u.displayName || (u.email || 'Гость').split('@')[0], how });
+  $('#authModal').close(); toast(note || `Вы вошли: ${me.name}`); mascot?.wave(); say(`Добро пожаловать, ${me.name}!`);
+}
+function authMode(m) {
+  am.mode = m; const mine = m === 'me';
+  $('#authTabs').hidden = $('#authForm').hidden = mine; $('.aalt').hidden = mine; $('#aMe').hidden = !mine;
+  $$('#authTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  $('#authTitle').textContent = mine ? 'Профиль' : m === 'up' ? 'Регистрация' : m === 'link' ? 'Вход по ссылке' : 'Вход';
+  $('#aPassRow').hidden = m === 'link'; $('#aForgot').hidden = m !== 'in';
+  $('#aGo').textContent = m === 'up' ? 'Создать аккаунт' : m === 'link' ? 'Отправить ссылку' : 'Войти';
+  $('#aPass').autocomplete = m === 'up' ? 'new-password' : 'current-password';
+  amsg(authReady() ? '' : NOAUTH);
+  if (mine) $('#aMeText').textContent = `${me.name}${me.email ? ' · ' + me.email : ''} · вход: ${me.how}`;
+}
+function loadGoogle() {
+  if (window.__gis) return; window.__gis = 1;
+  if (!AC.googleClientId || !AC.apiKey) { $('#gBtn').innerHTML = '<button class="btn" type="button" id="gOff">Войти через Gmail</button>'; $('#gOff').onclick = () => amsg('Gmail ещё не подключён: директору нужны apiKey и googleClientId в CONFIG.auth.'); return; }
+  const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.dataset.trusted = '1';
+  sc.onload = () => {
+    google.accounts.id.initialize({ client_id: AC.googleClientId, callback: r => FB('accounts:signInWithIdp', { postBody: `id_token=${r.credential}&providerId=google.com`, requestUri: pageUrl(), returnIdpCredential: true, returnSecureToken: true }).then(u => finish(u, 'Google')).catch(e => amsg(authErr(e))) });
+    google.accounts.id.renderButton($('#gBtn'), { theme: 'filled_black', size: 'large', text: 'continue_with', locale: 'ru', width: 280 });
+  };
+  document.head.appendChild(sc);
+}
+function openAuth() { authMode(me ? 'me' : (am.mode === 'me' ? 'in' : am.mode)); loadGoogle(); $('#authModal').showModal(); }
+$('#authBtn').onclick = openAuth;
+$('#authClose').onclick = () => $('#authModal').close();
+$('#authTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) authMode(b.dataset.m); });
+$('#aGuest').onclick = () => finish({ localId: 'guest-' + Math.random().toString(36).slice(2, 8), displayName: 'Гость' }, 'гость, только на этом устройстве');
+$('#aOut').onclick = () => { setUser(null); try { google.accounts.id.disableAutoSelect(); } catch {} $('#authModal').close(); toast('Вы вышли.'); };
+const mailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+$('#authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('#hp').value) return Shield.trip('HONEY', 'форма входа');
+  if (Shield.bot) return amsg('Автоматизированным браузерам вход закрыт.');
+  const wait = Math.max(Shield.left(), am.lockUntil - Date.now());
+  if (wait > 0) return amsg(`Подождите ещё ${Math.ceil(wait / 1000)} с.`);
+  const email = $('#aMail').value.trim(), pass = $('#aPass').value;
+  if (Shield.scan(email, 'почта')) { $('#aMail').value = ''; return; }
+  if (!authReady()) return amsg(NOAUTH);
+  if (!mailOk(email)) return amsg('Проверьте адрес почты.');
+  if (am.mode !== 'link' && pass.length < 6) return amsg('Пароль: минимум 6 символов.');
+  $('#aGo').disabled = true;
+  try {
+    if (am.mode === 'link') { await FB('accounts:sendOobCode', { requestType: 'EMAIL_SIGNIN', email, continueUrl: pageUrl(), canHandleCodeInApp: true }); store.set('linkEmail', email); amsg('Ссылка отправлена. Откройте письмо в этом же браузере.'); }
+    else if (am.mode === 'up') { const u = await FB('accounts:signUp', { email, password: pass, returnSecureToken: true }); await FB('accounts:sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: u.idToken }).catch(() => {}); finish(u, 'почта', 'Аккаунт создан. Письмо для подтверждения почты отправлено.'); }
+    else { finish(await FB('accounts:signInWithPassword', { email, password: pass, returnSecureToken: true }), 'почта'); am.fails = 0; }
+  } catch (err) {
+    if (am.mode === 'in' && /INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(err.message) && ++am.fails >= 5) { am.fails = 0; am.lockUntil = Date.now() + 60000; Shield.trip('BRUTE', 'форма входа'); }
+    amsg(authErr(err));
+  }
+  $('#aGo').disabled = false; $('#aPass').value = '';
+});
+$('#aForgot').onclick = async () => {
+  const email = $('#aMail').value.trim();
+  if (!authReady()) return amsg(NOAUTH);
+  if (!mailOk(email)) return amsg('Впишите почту, и я отправлю письмо для сброса.');
+  if (Date.now() - am.resetAt < 30000) return amsg('Письмо уже отправлено. Следующее можно запросить через полминуты.');
+  try { await FB('accounts:sendOobCode', { requestType: 'PASSWORD_RESET', email }); am.resetAt = Date.now(); amsg('Если такая почта зарегистрирована, письмо для сброса пароля уже в пути.'); } catch (err) { amsg(authErr(err)); }
+};
+(async () => {
+  const sp = new URLSearchParams(location.search), code = sp.get('oobCode');
+  if (!code || sp.get('mode') !== 'signIn' || !authReady()) return;
+  const email = store.get('linkEmail', '') || prompt('Введите почту, на которую пришла ссылка');
+  if (!email) return;
+  try { finish(await FB('accounts:signInWithEmailLink', { email, oobCode: code }), 'ссылка на почту'); } catch (err) { toast(authErr(err)); }
+  history.replaceState(null, '', pageUrl());
+})();
+setUser(me);
+
+/* ── мастерская Астры: простые вещи по просьбе ──────────────────── */
+function addCard(title, body, acts, node) {
+  const d = document.createElement('div'); d.className = 'msg card';
+  const h = document.createElement('b'); h.textContent = title; d.append(h);
+  if (body) { const p = document.createElement('div'); p.textContent = body; p.style.whiteSpace = 'pre-wrap'; d.append(p); }
+  if (node) d.append(node);
+  for (const [label, fn] of acts) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.textContent = label; b.onclick = fn; d.append(b); }
+  chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight;
+}
+const saveFile = (name, mime, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: mime })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+const copyText = t => navigator.clipboard?.writeText(t).then(() => toast('Скопировано'), () => toast('Не удалось скопировать'));
+const makePass = n => { const A = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%*-_?'; return [...crypto.getRandomValues(new Uint32Array(n))].map(x => A[x % A.length]).join(''); };
+function forge(text) {
+  const t = text.toLowerCase().replace(/ё/g, 'е'), tail = ((text.match(/[:：]\s*([\s\S]+)$/) || [])[1] || '').trim(), num = (t.match(/\d+/) || [])[0];
+  if (/что (ты )?умеешь|мастерск|твои возможности/.test(t)) return 'Умею по просьбе:\n• пароль («сделай пароль 20»)\n• заметку («создай заметку: купить хлеб»)\n• список дел («создай список дел: а, б, в»)\n• таймер («таймер 5 минут»)\n• кубик и монетку\n• эмблему («нарисуй эмблему для Nova»)\n• страницу («создай страницу Моя игра: описание»)\nИ слежу за безопасностью: спросите «щит».';
+  if (/(сгенер|созда|придума|сделай|дай).{0,20}парол/.test(t)) { const p = makePass(Math.min(64, Math.max(8, +num || 16))); addCard('Пароль', p, [['Скопировать', () => copyText(p)]]); return 'Готово. Я его нигде не сохраняю: скопируйте сейчас.'; }
+  if (/(созда|сделай|запиши|добав).{0,12}заметк/.test(t)) { if (!tail) return 'Что записать? Напишите так: создай заметку: текст.'; const n = store.get('notes', []); n.unshift({ t: tail, d: new Date().toLocaleString('ru') }); store.set('notes', n.slice(0, 30)); addCard('Заметка', tail, [['Скачать .txt', () => saveFile('заметка.txt', 'text/plain', tail)]]); return 'Записала. Заметки лежат только в этом браузере.'; }
+  if (/(созда|сделай|составь).{0,12}(список|чеклист)/.test(t)) { const it = tail.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 30); if (!it.length) return 'Перечислите пункты через запятую: создай список дел: а, б, в.'; const body = it.map(x => '☐ ' + x).join('\n'); addCard('Список дел', body, [['Скачать .txt', () => saveFile('список.txt', 'text/plain', body)]]); return 'Список готов.'; }
+  if (/таймер|напомни через/.test(t)) { const m = t.match(/(\d+)\s*(сек|мин|час|[смч])?/); if (!m) return 'На сколько? Например: таймер 5 минут.'; const u = (m[2] || 'м')[0], ms = +m[1] * (u === 'с' ? 1e3 : u === 'ч' ? 36e5 : 6e4); if (!ms || ms > 108e5) return 'Ставлю таймеры от секунды до трёх часов.'; setTimeout(() => { toast('Время вышло!'); say('Время вышло!'); mascot?.wave(); }, ms); return 'Таймер запущен. Не закрывайте вкладку: я живу в ней.'; }
+  if (/кубик|кости/.test(t)) { const n = Math.min(1000, Math.max(2, +num || 6)); return `Выпало: ${1 + Math.floor(Math.random() * n)} (кубик на ${n})`; }
+  if (/монет/.test(t)) return Math.random() < 0.5 ? 'Орёл.' : 'Решка.';
+  if (/(нарису|созда|сделай).{0,12}(эмблем|логотип|значок)/.test(t)) {
+    const nm = esc(((text.match(/\bдля\s+(.+)$/i) || [])[1] || tail || 'Purple star').slice(0, 18));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="#2a1466"/><circle cx="128" cy="112" r="84" fill="none" stroke="#8b55ff" stroke-width="4" stroke-dasharray="3 12"/><path d="M128 28Q140 100 212 112Q140 124 128 196Q116 124 44 112Q116 100 128 28Z" fill="#ffd25a"/><text x="128" y="234" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-weight="700" font-size="22" fill="#f5f0ff">${nm}</text></svg>`;
+    const img = new Image(); img.alt = 'Эмблема'; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    addCard('Эмблема', '', [['Скачать .svg', () => saveFile('эмблема.svg', 'image/svg+xml', svg)]], img); return 'Нарисовала. Звезда, как положено.';
+  }
+  if (/(созда|сделай).{0,12}(страниц|html)/.test(t)) {
+    const title = ((text.match(/(?:страниц\S*|html)\s*([^:：]*)/i) || [])[1] || '').trim() || 'Моя страница';
+    const html = `<!doctype html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#170b36;color:#f5f0ff;font:18px/1.6 system-ui,sans-serif}h1{margin:0;color:#ffd25a}</style></head><body><h1>✦ ${esc(title)}</h1><p>${esc(tail || 'Здесь будет текст.')}</p></body></html>`;
+    addCard('Страница «' + title + '»', '', [['Скачать .html', () => saveFile('страница.html', 'text/html', html)]]); return 'Страница готова: простая, в цветах Purple star.';
+  }
+  return null;
+}
+
+document.addEventListener('keydown', e => {
+  const typing = e.target.closest?.('input,textarea,select,[contenteditable]');
+  if (e.key === 'Escape' && !$('#chat').hidden && !document.querySelector('dialog[open]')) closeChat();
+  if (typing || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+  if (e.code === 'Backquote') { e.preventDefault(); openHQ(); }
+  else if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
+});
+let taps = 0, tapTimer;
+$('#secretStar').onclick = () => {
+  clearTimeout(tapTimer); tapTimer = setTimeout(() => { taps = 0; }, 1800);
+  if (++taps >= 5) { taps = 0; openHQ(); }
+};
+
+/* ════════════════════ ШТАБ ДИРЕКТОРА ════════════════════ */
+let authed = false;
+const hq = $('#hq');
+function openHQ() {
+  if (hq.open) return;
+  $$('dialog[open]').forEach(d => d.close());
+  closeChat();
+  hq.showModal(); mascot?.setVisible(false);
+  $('#gate').hidden = authed; $('#hqBody').hidden = !authed;
+  setTimeout(() => (authed ? $('#termIn') : $('#pwd')).focus(), 30);
+}
+$('#hqClose').onclick = () => hq.close();
+hq.addEventListener('close', () => {
+  mascot?.setVisible(true); document.body.appendChild($('#toast'));
+  if (location.hash === '#hq') history.replaceState(null, '', location.pathname + location.search);
+});
+$('#gate').addEventListener('submit', e => {
+  e.preventDefault();
+  if (sha256($('#pwd').value) !== String(C.passwordHash).toLowerCase()) { $('#gateErr').textContent = 'Неверный пароль.'; $('#pwd').select(); return; }
+  authed = true; $('#pwd').value = ''; $('#gateErr').textContent = '';
+  $('#gate').hidden = true; $('#hqBody').hidden = false;
+  tprint(`Добро пожаловать, ${C.ceoName}.\n${NAME} на связи. Наберите help, чтобы увидеть команды.`, 'ok');
+  if (DB.broken) tprint('Внимание: браузер не даёт сохранять черновики. Они пропадут после закрытия вкладки.', 'bad');
+  fillGh(); renderMine(); $('#termIn').focus();
+});
+
+function showTab(name) {
+  $$('#hqTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === name));
+  $$('[data-p]').forEach(p => p.hidden = p.dataset.p !== name);
+}
+$('#hqTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.t); });
+
+function tprint(text, cls) {
+  const d = document.createElement('div'); d.textContent = text; if (cls) d.className = cls;
+  const o = $('#termOut'); o.appendChild(d); o.scrollTop = o.scrollHeight;
+}
+
+/* ── GitHub ─────────────────────────────────────────────────────── */
+function ghDefaults() {
+  const d = { ...C.github };
+  if (!d.owner && location.hostname.endsWith('.github.io')) {
+    d.owner = location.hostname.split('.')[0];
+    const parts = location.pathname.split('/').filter(x => x && !/\.html?$/i.test(x));
+    d.repo = d.repo || parts[0] || location.hostname;
+  }
+  return d;
+}
+let gh = { ...ghDefaults(), ...store.get('gh', {}) };
+const token = {
+  get() { try { return sessionStorage.getItem('ps.token') || this.mem; } catch { return this.mem; } },
+  set(v) { this.mem = v; try { v ? sessionStorage.setItem('ps.token', v) : sessionStorage.removeItem('ps.token'); } catch {} },
+  mem: ''
+};
+function fillGh() {
+  $('#ghOwner').value = gh.owner || ''; $('#ghRepo').value = gh.repo || ''; $('#ghBranch').value = gh.branch || 'main';
+  $('#ghFolder').value = gh.folder || ''; $('#ghToken').value = token.get() || '';
+}
+function readGh() {
+  gh = { owner: $('#ghOwner').value.trim(), repo: $('#ghRepo').value.trim(), branch: $('#ghBranch').value.trim() || 'main', folder: $('#ghFolder').value.trim().replace(/^\/+|\/+$/g, '') };
+  store.set('gh', gh); token.set($('#ghToken').value.trim());
+}
+const ghReady = () => gh.owner && gh.repo && token.get();
+
+async function api(method, path, body) {
+  let res;
+  try {
+    res = await fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}${path}`, {
+      method, cache: 'no-store',
+      headers: { Authorization: 'Bearer ' + token.get(), Accept: 'application/vnd.github+json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  } catch { throw new Error('Нет связи с GitHub. Проверьте интернет.'); }
+  if (res.ok) return res.status === 204 ? null : res.json();
+  const msg = (await res.json().catch(() => ({}))).message || '';
+  const err = new Error({
+    401: 'Токен не подошёл или истёк. Создайте новый.',
+    403: 'GitHub отказал: у токена нет права Contents: Read and write, или превышен лимит запросов.',
+    404: 'Не найдено. Проверьте владельца, репозиторий, ветку и доступ токена.',
+    409: 'Репозиторий пуст. Сначала загрузите в него index.html.'
+  }[res.status] || `GitHub ответил ошибкой ${res.status}. ${msg}`);
+  err.status = res.status; throw err;
+}
+const prefix = () => gh.folder ? gh.folder + '/' : '';
+const toBase64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
+const fromBase64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const uploadBlob = async blob => (await api('POST', '/git/blobs', { content: await toBase64(blob), encoding: 'base64' })).sha;
+
+/* один коммит: файлы + обновлённый каталог. mutate(catalog, existing) → изменения дерева */
+async function commit(message, mutate) {
+  if (!ghReady()) throw new Error('Сначала заполните вкладку «Связь с GitHub».');
+  for (let attempt = 0; ; attempt++) {
+    const ref = await api('GET', '/git/ref/heads/' + gh.branch.split('/').map(encodeURIComponent).join('/'));
+    const head = await api('GET', '/git/commits/' + ref.object.sha);
+    const tree = await api('GET', `/git/trees/${head.tree.sha}?recursive=1`);
+    const existing = new Set(tree.tree.filter(x => x.type === 'blob').map(x => x.path));
+    const catEntry = tree.tree.find(x => x.path === prefix() + 'catalog.json');
+    let catalog = { releases: [], news: [] };
+    if (catEntry) {
+      const raw = fromBase64((await api('GET', '/git/blobs/' + catEntry.sha)).content);
+      try { catalog = cleanCatalog(JSON.parse(raw)); } catch { throw new Error('catalog.json в репозитории повреждён. Исправьте его, чтобы не потерять релизы.'); }
+    }
+    const changes = mutate(catalog, existing);
+    changes.push({ path: prefix() + 'catalog.json', mode: '100644', type: 'blob', content: JSON.stringify(catalog, null, 1) });
+    if (!existing.has('.nojekyll')) changes.push({ path: '.nojekyll', mode: '100644', type: 'blob', content: '\n' });
+    const newTree = await api('POST', '/git/trees', { base_tree: head.tree.sha, tree: changes });
+    const newCommit = await api('POST', '/git/commits', { message, tree: newTree.sha, parents: [ref.object.sha] });
+    try {
+      await api('PATCH', '/git/refs/heads/' + gh.branch.split('/').map(encodeURIComponent).join('/'), { sha: newCommit.sha, force: false });
+    } catch (e) { if (e.status === 422 && attempt < 2) continue; throw e; }
+    remote = cleanCatalog(catalog);
+    return;
+  }
+}
+
+/* rel: {id,name,type,summary,about}, ver: {v,notes,files:[{name,size,sha256,data?|url?}]}, cover?: Blob */
+async function publishRelease(rel, ver, cover) {
+  const big = ver.files.find(f => f.data && f.data.size > MAX_PUBLIC);
+  if (big) throw new Error(`Файл ${big.name} больше 50 МБ. Разместите его отдельно и вставьте ссылку.`);
+  const base = `files/${rel.id}/${safeFile(ver.v)}/`, uploads = [], used = new Set(), files = [];
+  for (const f of ver.files) {
+    if (f.url) { files.push({ name: f.name, url: f.url }); continue; }
+    let name = safeFile(f.name); for (let i = 2; used.has(name); i++) name = i + '-' + safeFile(f.name);
+    used.add(name);
+    tprint(`загружаю ${f.name} (${fmtSize(f.data.size)})…`);
+    uploads.push({ path: base + name, sha: await uploadBlob(f.data) });
+    files.push({ name: f.name, size: f.size, sha256: f.sha256, path: base + name });
+  }
+  let coverPath = '';
+  if (cover) {
+    const ext = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[cover.type] || 'png';
+    coverPath = `files/${rel.id}/cover.${ext}`;
+    uploads.push({ path: coverPath, sha: await uploadBlob(cover) });
+  }
+  await commit(`Релиз: ${rel.name} ${ver.v}`, (catalog, existing) => {
+    const now = new Date().toISOString();
+    let r = catalog.releases.find(x => x.id === rel.id);
+    if (!r) { r = { id: rel.id, created: now, versions: [] }; catalog.releases.push(r); }
+    Object.assign(r, { name: rel.name, type: rel.type, summary: rel.summary, about: rel.about, updated: now });
+    if (coverPath) r.cover = coverPath;
+    const old = r.versions.find(x => x.v === ver.v);
+    r.versions = r.versions.filter(x => x.v !== ver.v).concat({ v: ver.v, date: now, notes: ver.notes, files });
+    const changes = uploads.map(u => ({ path: prefix() + u.path, mode: '100644', type: 'blob', sha: u.sha }));
+    const kept = new Set(files.map(f => f.path));
+    for (const f of old?.files || []) if (sitePath(f.path) && !kept.has(f.path) && existing.has(prefix() + f.path)) changes.push({ path: prefix() + f.path, mode: '100644', type: 'blob', sha: null });
+    return changes;
+  });
+}
+
+/* ── черновики ──────────────────────────────────────────────────── */
+const saveDrafts = () => DB.set('drafts', drafts);
+const newKey = () => 'blob:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+async function saveDraft(rel, ver, cover) {
+  const files = [];
+  for (const f of ver.files) {
+    if (f.url) { files.push({ name: f.name, url: f.url }); continue; }
+    const key = newKey(); await DB.set(key, f.data);
+    files.push({ name: f.name, size: f.size, sha256: f.sha256, blob: key });
+  }
+  const now = new Date().toISOString();
+  let r = drafts.releases.find(x => x.id === rel.id);
+  if (!r) { r = { id: rel.id, created: now, versions: [] }; drafts.releases.push(r); }
+  Object.assign(r, rel, { updated: now });
+  if (cover) {
+    if (r.coverBlob) await DB.del(r.coverBlob);
+    r.coverBlob = newKey(); await DB.set(r.coverBlob, cover); covers.set(r.coverBlob, URL.createObjectURL(cover));
+  }
+  for (const f of r.versions.find(x => x.v === ver.v)?.files || []) if (f.blob) await DB.del(f.blob);
+  r.versions = r.versions.filter(x => x.v !== ver.v).concat({ v: ver.v, date: now, notes: ver.notes, files });
+  await saveDrafts();
+}
+
+async function dropDraft(id) {
+  const r = drafts.releases.find(x => x.id === id); if (!r) return;
+  for (const v of r.versions) for (const f of v.files) if (f.blob) await DB.del(f.blob);
+  if (r.coverBlob) await DB.del(r.coverBlob);
+  drafts.releases = drafts.releases.filter(x => x !== r);
+  await saveDrafts();
+}
+
+async function pushDraft(id) {
+  const r = drafts.releases.find(x => x.id === id);
+  if (!r) throw new Error('Такого черновика нет.');
+  const cover = r.coverBlob ? await DB.get(r.coverBlob) : null;
+  for (let i = 0; i < r.versions.length; i++) {
+    const v = r.versions[i], files = [];
+    for (const f of v.files) {
+      if (f.url) { files.push(f); continue; }
+      const data = await DB.get(f.blob);
+      if (!data) throw new Error(`Файл ${f.name} пропал из черновика. Добавьте его заново.`);
+      files.push({ ...f, data });
+    }
+    await publishRelease(r, { v: v.v, notes: v.notes, files }, i === r.versions.length - 1 ? cover : null);
+  }
+  await dropDraft(id);
+}
+
+async function removePublic(id) {
+  await commit(`Удалён релиз: ${id}`, (catalog, existing) => {
+    catalog.releases = catalog.releases.filter(x => x.id !== id);
+    const dir = prefix() + `files/${id}/`;
+    return [...existing].filter(p => p.startsWith(dir)).map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }));
+  });
+}
+
+let busy = false;
+async function job(label, fn) {
+  if (busy) { toast('Дождитесь окончания предыдущей операции.'); return false; }
+  busy = true; tprint(label + '…'); $$('#hqBody button[type=submit], #mine button').forEach(b => b.disabled = true);
+  try { await fn(); return true; }
+  catch (e) { console.error(e); tprint(e.message || String(e), 'bad'); toast(e.message || 'Не получилось.'); return false; }
+  finally { busy = false; $$('#hqBody button[type=submit], #mine button').forEach(b => b.disabled = false); renderAll(); renderMine(); }
+}
+const success = text => { tprint(text, 'ok'); toast(text); };
+window.addEventListener('beforeunload', e => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ── форма публикации ───────────────────────────────────────────── */
+let picked = [];
+const drop = $('#drop');
+function renderPicked() {
+  $('#picked').innerHTML = picked.map((f, i) => `<li><span>${esc(f.name)}, ${fmtSize(f.size)}</span><button type="button" class="btn small" data-rm="${i}">Убрать</button></li>`).join('');
+}
+function addFiles(list) {
+  for (const f of list) if (!picked.some(p => p.name === f.name && p.size === f.size)) picked.push(f);
+  if (!$('#fName').value && picked[0]) $('#fName').value = picked[0].name.replace(/\.[^.]+$/, '');
+  if (picked.some(f => /\.html?$/i.test(f.name))) $('#fType').value = 'game';
+  renderPicked();
+}
+$('#files').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#picked').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { picked.splice(+b.dataset.rm, 1); renderPicked(); } });
+for (const ev of ['dragenter', 'dragover']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); });
+for (const ev of ['dragleave', 'drop']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); });
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+for (const ev of ['dragover', 'drop']) window.addEventListener(ev, e => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); });
+
+$('#pubForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const toAll = e.submitter?.value === 'public';
+  const name = $('#fName').value.trim(), link = $('#fLink').value.trim();
+  if (!picked.length && !link) return toast('Добавьте файл или ссылку на него.');
+  if (link && !webUrl(link)) return toast('Ссылка должна начинаться с https://');
+  if (!name) return toast('Дайте релизу название.');
+  const id = slug($('#fId').value.trim() || name) || 'release-' + Date.now().toString(36);
+  const cover = $('#fCover').files[0] || null;
+  if (cover && cover.size > 5 * 1048576) return toast('Обложка должна быть меньше 5 МБ.');
+  if (toAll && !ghReady()) { showTab('gh'); return toast('Сначала настройте связь с GitHub. Или сохраните черновик.'); }
+  const version = $('#fVer').value.trim() || '1.0';
+  const same = (toAll ? remote : drafts).releases.find(r => r.id === id);
+  if (same?.versions.some(v => v.v === version) && !confirm(`У релиза «${same.name}» уже есть версия ${version}. Заменить её файлы?`)) return;
+  const ok = await job(toAll ? 'Публикую для всех' : 'Сохраняю черновик', async () => {
+    const files = [];
+    for (const f of picked) files.push({ name: f.name, size: f.size, sha256: await fileHash(f), data: f });
+    if (link) {
+      let n = 'Файл по ссылке';
+      try { n = decodeURIComponent(new URL(link).pathname.split('/').filter(Boolean).pop() || n); } catch {}
+      files.push({ name: n, url: link });
+    }
+    const rel = { id, name, type: $('#fType').value, summary: $('#fSum').value.trim(), about: $('#fAbout').value.trim() };
+    const ver = { v: version, notes: $('#fNotes').value.trim(), files };
+    if (toAll) await publishRelease(rel, ver, cover); else await saveDraft(rel, ver, cover);
+  });
+  if (ok) {
+    success(toAll ? `«${name}» опубликован. У посетителей появится через пару минут.` : `Черновик «${name}» сохранён в этом браузере.`);
+    $('#pubForm').reset(); picked = []; renderPicked();
+  }
+});
+
+/* ── управление релизами и приказами ────────────────────────────── */
+function renderMine() {
+  const rel = allReleases();
+  $('#mine').innerHTML = rel.length ? rel.map(r => `<div class="item" data-id="${esc(r.id)}" data-draft="${r.isDraft ? 1 : ''}">
+    <div><b>${esc(r.name)}</b><br><small style="color:var(--muted)">${esc(r.id)}, версия ${esc(latestVer(r).v)}, ${r.isDraft ? 'черновик' : 'опубликован'}</small></div>
+    <div class="row">${r.isDraft ? '<button class="btn small gold" data-do="push">Опубликовать для всех</button>' : ''}<button class="btn small" data-do="edit">Новая версия</button><button class="btn small danger" data-do="del">Удалить</button></div></div>`).join('')
+    : '<p>Релизов пока нет. Начните с вкладки «Новый релиз».</p>';
+  const news = allNews();
+  $('#newsMine').innerHTML = news.map(n => `<div class="item"><div style="flex:1 1 240px;overflow-wrap:anywhere">${esc(n.text)}<br><small style="color:var(--muted)">${fmtDate(n.date)}, ${n.isDraft ? 'черновик' : 'объявлен'}</small></div><button class="btn small danger" data-news="${esc(n.id)}" data-draft="${n.isDraft ? 1 : ''}">Удалить</button></div>`).join('');
+}
+async function deleteRelease(id, isDraft) {
+  if (!confirm(`Удалить ${isDraft ? 'черновик' : 'опубликованный релиз'} «${id}» вместе с файлами?`)) return;
+  if (await job('Удаляю', () => isDraft ? dropDraft(id) : removePublic(id))) success('Удалено.');
+}
+async function publishDraft(id) {
+  if (!ghReady()) { showTab('gh'); return toast('Сначала настройте связь с GitHub.'); }
+  if (await job('Публикую для всех', () => pushDraft(id))) success('Опубликовано. У посетителей появится через пару минут.');
+}
+function editRelease(r) {
+  showTab('pub');
+  $('#fName').value = r.name; $('#fId').value = r.id; $('#fType').value = r.type; $('#fSum').value = r.summary || ''; $('#fAbout').value = r.about || '';
+  const v = latestVer(r).v, m = v.match(/^(.*?)(\d+)$/);
+  $('#fVer').value = m ? m[1] + (Number(m[2]) + 1) : v + '.1';
+  $('#fNotes').value = '';
+}
+$('#mine').addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const item = b.closest('.item'), id = item.dataset.id, isDraft = !!item.dataset.draft;
+  if (b.dataset.do === 'del') deleteRelease(id, isDraft);
+  else if (b.dataset.do === 'push') publishDraft(id);
+  else editRelease((isDraft ? drafts : remote).releases.find(r => r.id === id));
+});
+
+async function addNews(text, toAll) {
+  const item = { id: 'n' + Date.now().toString(36), date: new Date().toISOString(), text };
+  if (toAll && !ghReady()) { showTab('gh'); toast('Сначала настройте связь с GitHub.'); return false; }
+  const ok = await job(toAll ? 'Объявляю приказ' : 'Сохраняю приказ', async () => {
+    if (toAll) await commit('Приказ директора', c => { c.news.push(item); return []; });
+    else { drafts.news.push(item); await saveDrafts(); }
+  });
+  if (ok) success(toAll ? 'Приказ объявлен всем.' : 'Черновик приказа сохранён.');
+  return ok;
+}
+$('#newsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('#newsText').value.trim();
+  if (text && await addNews(text, e.submitter?.value === 'public')) $('#newsText').value = '';
+});
+$('#newsMine').addEventListener('click', async e => {
+  const b = e.target.closest('[data-news]'); if (!b || !confirm('Удалить этот приказ?')) return;
+  const id = b.dataset.news;
+  if (await job('Удаляю приказ', async () => {
+    if (b.dataset.draft) { drafts.news = drafts.news.filter(n => n.id !== id); await saveDrafts(); }
+    else await commit('Отменён приказ', c => { c.news = c.news.filter(n => n.id !== id); return []; });
+  })) success('Приказ удалён.');
+});
+
+$('#ghForm').addEventListener('submit', async e => {
+  e.preventDefault(); readGh();
+  if (!ghReady()) return toast('Заполните владельца, репозиторий и токен.');
+  if (await job('Проверяю связь', async () => {
+    const info = await api('GET', '');
+    if (info.permissions && !info.permissions.push) throw new Error('Репозиторий виден, но записывать в него этот токен не может.');
+    await api('GET', '/git/ref/heads/' + gh.branch.split('/').map(encodeURIComponent).join('/'));
+    /* свежий каталог прямо из репозитория, не дожидаясь обновления сайта */
+    try {
+      const f = await api('GET', `/contents/${(prefix() + 'catalog.json').split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(gh.branch)}`);
+      if (f.content) remote = cleanCatalog(JSON.parse(fromBase64(f.content)));
+    } catch (err) { if (err.status !== 404) throw err; }
+  })) success('Связь с репозиторием есть. Можно публиковать.');
+});
+$('#ghForget').onclick = () => { token.set(''); $('#ghToken').value = ''; toast('Токен забыт.'); };
+
+function exportCatalog() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(remote, null, 1)], { type: 'application/json' }));
+  a.download = 'catalog.json'; hq.appendChild(a); a.click(); a.remove();
+}
+$('#exportBtn').onclick = exportCatalog;
+
+/* ── терминал ───────────────────────────────────────────────────── */
+const COMMANDS = {
+  help: ['список команд', () => tprint(Object.entries(COMMANDS).map(([k, v]) => k.padEnd(18) + v[0]).join('\n'))],
+  ls: ['все релизы', () => { const r = allReleases(); tprint(r.length ? r.map(x => `${x.isDraft ? 'черновик ' : 'в эфире  '} ${x.id}  ${latestVer(x).v}  ${x.name}`).join('\n') : 'Пусто.'); }],
+  new: ['новый релиз', () => { showTab('pub'); $('#fName').focus(); }],
+  'push <id>': ['опубликовать черновик', a => publishDraft(a)],
+  'rm <id>': ['удалить релиз', a => {
+    const d = drafts.releases.some(r => r.id === a), p = remote.releases.some(r => r.id === a);
+    if (!d && !p) return tprint('Нет релиза с таким id. Список: ls', 'bad');
+    deleteRelease(a, d);
+  }],
+  'news <текст>': ['черновик приказа', a => a ? addNews(a, false) : showTab('news')],
+  'broadcast <текст>': ['приказ для всех', a => a ? addNews(a, true) : showTab('news')],
+  status: ['состояние штаба', () => tprint(`Опубликовано: ${remote.releases.length}\nЧерновиков:   ${drafts.releases.length}\nGitHub:       ${ghReady() ? gh.owner + '/' + gh.repo + ' (' + gh.branch + ')' : 'не настроен'}`)],
+  connect: ['настроить GitHub', () => showTab('gh')],
+  'say <текст>': ['реплика ассистентки', a => { tprint(`${NAME}: ${a || 'Слушаю, директор.'}`, 'ok'); speak(a); }],
+  outfit: ['сменить ей наряд', () => { if (!mascot) return tprint('3D недоступно.', 'bad'); const i = mascot.setOutfit(mascot.outfit + 1); store.set('outfit', i); tprint(`Наряд: ${mascot.outfits[i]}`, 'ok'); }],
+  theme: ['день или ночь', () => { toggleTheme(); tprint('Тема переключена.', 'ok'); }],
+  'hash <пароль>': ['новый пароль', a => a ? tprint(`Вставьте в CONFIG в начале index.html:\npasswordHash: '${sha256(a)}',`, 'ok') : tprint('Напишите так: hash мой-новый-пароль', 'bad')],
+  export: ['скачать catalog.json', () => exportCatalog()],
+  clear: ['очистить экран', () => { $('#termOut').textContent = ''; }],
+  lock: ['запереть консоль', () => { authed = false; token.set(''); $('#termOut').textContent = ''; hq.close(); }],
+  exit: ['выйти', () => hq.close()]
+};
+const history_ = []; let hi = 0;
+$('#termForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const line = $('#termIn').value.trim(); $('#termIn').value = ''; if (!line) return;
+  const [cmd, ...rest] = line.split(/\s+/), arg = line.slice(cmd.length).trim();
+  tprint('ceo $ ' + (cmd === 'hash' ? 'hash ••••' : line), 'cmd');
+  if (cmd !== 'hash') history_.push(line); hi = history_.length;
+  const found = Object.entries(COMMANDS).find(([k]) => k.split(' ')[0] === cmd.toLowerCase());
+  found ? found[1][1](arg) : tprint('Нет такой команды. Наберите help.', 'bad');
+});
+$('#termIn').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+  e.preventDefault(); hi = Math.max(0, Math.min(history_.length, hi + (e.key === 'ArrowUp' ? -1 : 1)));
+  e.target.value = history_[hi] || '';
+});
+
+/* ── запуск ─────────────────────────────────────────────────────── */
+function route() {
+  if (location.hash === '#hq') return openHQ();
+  const m = location.hash.match(/^#\/r\/(.+)$/);
+  if (m) { let id = m[1]; try { id = decodeURIComponent(id); } catch {} openRelease(allReleases().some(r => r.key === id) ? id : 'draft~' + id); }
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('resize', () => layoutMap());
+
+/* ── 2.2: лента приказов, комета-курсор, туманность ─────────────── */
+{
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, fine = matchMedia('(pointer:fine)').matches;
+  const rib = $('#ribbon'), trk = $('#rtrack'), list = $('#newsList'); let items = [];
+  const build = () => {
+    items = [...list.querySelectorAll('li:not(.none)')].filter(li => !li.querySelector('.draft')).map(li => li.querySelector('span').textContent.trim()).filter(Boolean).slice(0, 6);
+    rib.hidden = !items.length; trk.textContent = '';
+    for (let k = 0; k < 2; k++) items.forEach(t => { const sp = document.createElement('span'); sp.textContent = t.length > 140 ? t.slice(0, 137) + '…' : t; trk.appendChild(sp); });
+  };
+  new MutationObserver(build).observe(list, { childList: true }); build();
+  const read = () => { if (!items.length) return; mascot?.talk(3500); mascot?.expression('happy', 2500); say('Свежий приказ директора: ' + items[0]); };
+  rib.addEventListener('click', read);
+  rib.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); read(); } });
+  if (!calm) {
+    let pr = 0;
+    addEventListener('pointermove', e => { if (pr) return; pr = requestAnimationFrame(() => { pr = 0; const st = document.documentElement.style; st.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); st.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3)); }); }, { passive: true });
+  }
+  if (fine && !calm) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), pts = []; let raf = 0, W = 0, H = 0;
+    c.id = 'comet'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    const fit = () => { const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+    fit(); addEventListener('resize', fit);
+    const draw = now => {
+      raf = 0; g.clearRect(0, 0, W, H); g.lineCap = 'round';
+      while (pts.length && now - pts[0].t > 450) pts.shift();
+      const rgb = document.documentElement.dataset.theme === 'day' ? '106,53,224' : '255,210,90';
+      for (let i = 1; i < pts.length; i++) {
+        const k = 1 - (now - pts[i].t) / 450; if (k <= 0 || pts[i].x - pts[i - 1].x > 220) continue;
+        g.strokeStyle = `rgba(${rgb},${(k * .8).toFixed(2)})`; g.lineWidth = 1 + k * 4;
+        g.beginPath(); g.moveTo(pts[i - 1].x, pts[i - 1].y); g.lineTo(pts[i].x, pts[i].y); g.stroke();
+      }
+      if (pts.length) raf = requestAnimationFrame(draw);
+    };
+    addEventListener('pointermove', e => { pts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+  }
+}
+
+loadData().then(() => {
+  renderAll(); route(); requestAnimationFrame(paint);
+  requestAnimationFrame(() => { makePortrait(); document.fonts?.ready.then(drawPass); });
+  setTimeout(() => { if (!hq.open && !document.querySelector('dialog[open]')) { mascot?.wave(); say(`Добро пожаловать в Purple star! Я ${NAME}.`); } }, 900);
+});
+})();
+</script>
+</body>
+</html>
